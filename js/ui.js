@@ -54,18 +54,28 @@
   });
 
   /* ------------------------------ NAV COLOUR INVERSION ----- */
-  /* The nav has no background of its own. Its text colour inverts to
-     match whatever section is under it: white over dark bands, black
-     over white ones. */
+  /* The bar carries no background of its own. Its colour inverts to match
+     whatever section is passing beneath it: white over the voids, black
+     over the white canvas. */
 
   var nav = u.$("#nav");
   if (nav) {
-    var darkSel = ".hero:not(.hero--flat), .band--obsidian, .menu-panel.is-open";
+    var darkSel = ".hero, .band--void, .band--night, .footer, .menu-panel.is-open";
+    var heroSel = ".hero, .menu-panel.is-open";
+
     var updateNav = function () {
-      var probe = document.elementFromPoint(Math.round(global.innerWidth / 2), 74);
-      var dark = probe && probe.closest && probe.closest(darkSel);
-      document.body.classList.toggle("nav-dark", !!dark);
+      var probe = document.elementFromPoint(Math.round(global.innerWidth / 2), 76);
+      var under = probe && probe.closest ? probe : null;
+
+      document.body.classList.toggle("nav-dark", !!(under && under.closest(darkSel)));
+
+      /* Transparent over a hero, as the reference specifies. Past the hero
+         it takes the surface colour beneath it — a permanently transparent
+         fixed bar sits on top of body copy and becomes unreadable the
+         moment you scroll. */
+      document.body.classList.toggle("nav-solid", !(under && under.closest(heroSel)));
     };
+
     updateNav();
     global.addEventListener("scroll", updateNav, { passive: true });
     global.addEventListener("resize", updateNav);

@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-<html lang="en-AU">
+<html lang="en-AU" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Booking request — Live Lavish</title>
 <meta name="description" content="Your Live Lavish booking request: reference, vehicle, dates and estimated total.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Raleway:wght@400&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
+<script>document.documentElement.classList.remove("no-js");</script>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -26,7 +25,7 @@
       <a href="contact.html">Contact</a>
     </nav>
     <div class="nav__actions">
-      <a class="pill pill--sm" href="booking.html">Book Now</a>
+      <a class="btn btn--sm" href="booking.html">Book Now</a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
         <span></span>
         <span class="sr-only">Menu</span>
@@ -55,15 +54,15 @@
        ============================================================ -->
 
   <!-- ------------------------------------------ REFERENCE NOT FOUND -- -->
-  <section class="hero hero--flat" data-confirm-missing hidden>
+  <section class="hero hero--page" data-confirm-missing hidden>
     <div class="container hero__inner">
       <div class="stack stack--28">
         <p class="crumbs"><a href="index.html">Home</a> · <span>Booking</span></p>
         <h1 class="t-heading">We can't find that reference.</h1>
         <p class="t-body muted" data-confirm-missing-reason>Booking requests are saved in this browser. If you used a different device or browser, or cleared your history, the record won't be here.</p>
-        <div class="hero__actions">
-          <a class="pill pill--on-light" href="contact.html">Contact us with your reference</a>
-          <a class="pill pill--on-light" href="fleet.html">Browse the fleet</a>
+        <div class="actions">
+          <a class="btn" href="contact.html">Contact us with your reference</a>
+          <a class="btn" href="fleet.html">Browse the fleet</a>
         </div>
       </div>
     </div>
@@ -71,7 +70,7 @@
 
   <div data-confirm-body hidden>
 
-    <section class="hero hero--flat">
+    <section class="hero hero--page">
       <div class="container hero__inner">
         <div class="stack stack--28">
           <p class="crumbs"><a href="index.html">Home</a> · <a href="fleet.html">Fleet</a> · <span>Booking request</span></p>
@@ -157,7 +156,7 @@
 
           <hr class="hairline">
 
-          <a class="pill pill--on-light pill--block" href="fleet.html">Browse the fleet</a>
+          <a class="btn btn--block" href="fleet.html">Browse the fleet</a>
           <p class="note" data-storage-note></p>
         </aside>
 
@@ -166,13 +165,13 @@
 
   </div><!-- /data-confirm-body -->
 
-  <section class="band band--obsidian">
+  <section class="band band--void">
     <div class="container stack stack--40">
       <h2 class="t-heading-lg reveal">Questions about<br>your booking?</h2>
       <p class="t-body muted reveal" style="max-width:52ch">Quote your reference and we'll pick up where you left off.</p>
-      <div class="hero__actions reveal">
-        <a class="pill pill--on-dark" href="contact.html">Contact the team</a>
-        <a class="pill pill--on-dark" href="contact.html" data-site-phone>Call us</a>
+      <div class="actions reveal">
+        <a class="btn" href="contact.html">Contact the team</a>
+        <a class="btn" href="contact.html" data-site-phone>Call us</a>
       </div>
     </div>
   </section>

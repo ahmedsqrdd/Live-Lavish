@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en-AU">
+<html lang="en-AU" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live Lavish — Luxury car hire, made effortless</title>
 <meta name="description" content="Premium self-drive vehicles with transparent pricing, flexible hire periods and a straightforward booking process. Sydney.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Raleway:wght@400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.remove("no-js");</script>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -25,7 +24,7 @@
       <a href="contact.html">Contact</a>
     </nav>
     <div class="nav__actions">
-      <a class="pill pill--sm" href="booking.html">Book Now</a>
+      <a class="btn btn--sm" href="booking.html">Book Now</a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
         <span></span>
         <span class="sr-only">Menu</span>
@@ -50,24 +49,15 @@
 
   <!-- ============================================================ HERO -- -->
   <section class="hero">
-    <div class="hero__media" aria-hidden="true"></div>
-    <div class="hero__scrim" aria-hidden="true"></div>
-
-    <svg class="badge" viewBox="0 0 100 100" aria-hidden="true">
-      <defs>
-        <path id="badge-circle" d="M50,50 m-33,0 a33,33 0 1,1 66,0 a33,33 0 1,1 -66,0"></path>
-      </defs>
-      <text><textPath href="#badge-circle">SCROLL DOWN · SCROLL DOWN · </textPath></text>
-    </svg>
 
     <div class="container hero__inner">
       <div class="stack stack--28">
         <h1 class="t-display hero__copy">Luxury car hire, made effortless.</h1>
         <p class="t-body hero__support">Premium self-drive vehicles with transparent pricing, flexible hire periods and a booking process that takes about three minutes.</p>
       </div>
-      <div class="hero__actions">
-        <a class="pill pill--on-dark" href="fleet.html">View Our Fleet</a>
-        <a class="pill pill--on-dark" href="#availability">Check Availability</a>
+      <div class="actions">
+        <a class="btn" href="fleet.html">View Our Fleet</a>
+        <a class="btn" href="#availability">Check Availability</a>
       </div>
     </div>
   </section>
@@ -89,7 +79,7 @@
           <!-- Options generated from js/data.js by js/page-index.js. -->
           <select id="category" name="category"></select>
         </div>
-        <button class="pill pill--on-light" type="submit">Search availability</button>
+        <button class="btn" type="submit">Search availability</button>
       </form>
       <p class="note" style="margin-top:28px" data-search-note>Choose your dates to see only the vehicles free for the whole period.</p>
     </div>
@@ -130,7 +120,7 @@
               <div><span class="spec__k">Transmission</span><span class="spec__v" data-field="transmission"></span></div>
               <div><span class="spec__k">Seats</span><span class="spec__v" data-field="seats"></span></div>
             </div>
-            <a class="pill pill--on-light" data-attr="href:href">View Vehicle</a>
+            <a class="btn" data-attr="href:href">View Vehicle</a>
           </div>
         </article>
       </template>
@@ -139,8 +129,8 @@
 
       <div class="stack stack--28" style="margin-top:68px">
         <hr class="hairline">
-        <div class="hero__actions">
-          <a class="pill pill--on-light" href="fleet.html">See all six vehicles</a>
+        <div class="actions">
+          <a class="btn" href="fleet.html">See all six vehicles</a>
         </div>
         <p class="note">Vehicles, rates and specifications are editable sample content.</p>
       </div>
@@ -148,7 +138,7 @@
   </section>
 
   <!-- ====================================================== HOW IT WORKS -->
-  <section class="band band--obsidian">
+  <section class="band band--void">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">How it works</p>
@@ -211,7 +201,7 @@
   </section>
 
   <!-- ======================================================== CORPORATE -->
-  <section class="band band--obsidian">
+  <section class="band band--void">
     <div class="container">
       <div class="row reveal">
         <div class="row__media">
@@ -230,7 +220,7 @@
             <li>— Priority allocation on 24 hours' notice</li>
             <li>— Multiple named drivers per agreement</li>
           </ul>
-          <div><a class="pill pill--on-dark" href="corporate.html">Corporate Enquiries</a></div>
+          <div><a class="btn" href="corporate.html">Corporate Enquiries</a></div>
         </div>
       </div>
     </div>
@@ -315,12 +305,12 @@
   </section>
 
   <!-- ====================================================== FINAL CTA -- -->
-  <section class="band band--obsidian">
+  <section class="band band--void">
     <div class="container stack stack--40">
       <h2 class="t-heading-lg reveal">Ready when<br>you are.</h2>
-      <div class="hero__actions reveal">
-        <a class="pill pill--on-dark" href="fleet.html">View Our Fleet</a>
-        <a class="pill pill--on-dark" href="booking.html">Start a Booking</a>
+      <div class="actions reveal">
+        <a class="btn" href="fleet.html">View Our Fleet</a>
+        <a class="btn" href="booking.html">Start a Booking</a>
       </div>
     </div>
   </section>

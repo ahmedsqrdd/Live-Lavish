@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en-AU">
+<html lang="en-AU" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Range Rover Sport — Live Lavish</title>
 <meta name="description" content="Range Rover Sport 2024 for self-drive hire in Sydney. Daily rate, inclusions, insurance and availability.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Raleway:wght@400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.remove("no-js");</script>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="has-sticky-cta">
@@ -25,7 +24,7 @@
       <a href="contact.html">Contact</a>
     </nav>
     <div class="nav__actions">
-      <a class="pill pill--sm" href="booking.html">Book Now</a>
+      <a class="btn btn--sm" href="booking.html">Book Now</a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
         <span></span>
         <span class="sr-only">Menu</span>
@@ -57,15 +56,15 @@
   <!-- ------------------------------------------- UNKNOWN VEHICLE ---- -->
   <!-- Shown instead of the page body when ?id= is missing or unknown,
        so a stale link never lands on a blank or half-filled page. -->
-  <section class="hero hero--flat" data-vehicle-missing hidden>
+  <section class="hero hero--page" data-vehicle-missing hidden>
     <div class="container hero__inner">
       <div class="stack stack--28">
         <p class="crumbs"><a href="index.html">Home</a> · <a href="fleet.html">Fleet</a></p>
         <h1 class="t-heading">We can't find that vehicle.</h1>
         <p class="t-body muted">The link may be out of date, or the vehicle may have left the fleet. The six cars currently available are on the fleet page.</p>
-        <div class="hero__actions">
-          <a class="pill pill--on-light" href="fleet.html">Browse the fleet</a>
-          <a class="pill pill--on-light" href="contact.html">Ask us to source one</a>
+        <div class="actions">
+          <a class="btn" href="fleet.html">Browse the fleet</a>
+          <a class="btn" href="contact.html">Ask us to source one</a>
         </div>
       </div>
     </div>
@@ -74,7 +73,7 @@
   <div data-vehicle-body hidden>
 
   <!-- ================================================== PAGE HEADER ---- -->
-  <section class="hero hero--flat">
+  <section class="hero hero--page">
     <div class="container hero__inner">
       <div class="stack stack--28">
         <p class="crumbs"><a href="index.html">Home</a> · <a href="fleet.html">Fleet</a> · <span data-v="name"></span></p>
@@ -90,13 +89,15 @@
   </section>
 
   <!-- ======================================================= GALLERY --- -->
-  <section class="band band--paper band--tight">
-    <div class="container">
-      <div class="gallery reveal" data-gallery>
-        <div class="media" style="--ratio: 16 / 9" data-gallery-main></div>
+  <!-- The hero shot runs edge to edge with no frame or inset; only the
+       thumbnail strip and caption sit inside the container. -->
+  <section class="band band--void band--tight">
+    <div class="gallery reveal" data-gallery>
+      <div class="media" style="--ratio: 21 / 9" data-gallery-main></div>
+      <div class="container">
         <div class="gallery__thumbs" data-gallery-thumbs></div>
+        <p class="note" style="margin-top:14px" data-gallery-note></p>
       </div>
-      <p class="note" style="margin-top:14px" data-gallery-note></p>
     </div>
   </section>
 
@@ -186,7 +187,7 @@
           <div class="summary__line"><span class="muted">Refundable deposit</span><span data-out-deposit>—</span></div>
         </div>
 
-        <button class="pill pill--on-light pill--block" type="button" data-out-cta disabled>Select your dates</button>
+        <button class="btn btn--block" type="button" data-out-cta disabled>Select your dates</button>
 
         <p class="note" data-out-note>Pricing is an estimate. Nothing is charged here — the next step is a request our team confirms.</p>
       </aside>
@@ -261,7 +262,7 @@
     <span class="t-label muted" data-v="name"></span>
     <span class="t-body-sm" data-v="ratePerDay"></span>
   </div>
-  <a class="pill pill--on-light pill--sm" href="#availability">Check dates</a>
+  <a class="btn btn--sm" href="#availability">Check dates</a>
 </div>
 
 <footer class="footer">

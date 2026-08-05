@@ -158,9 +158,10 @@
       viewLabel: "View the " + v.name,
       categoryLabel: fleet.categoryLabel(v.category),
       statusLabel: fleet.statusLabel(v),
-      statusClass: "status" +
-        (v.status === "limited" ? " status--limited" : "") +
-        (out ? " status--out" : ""),
+      // .tag is the one 9999px element in the system.
+      statusClass: "tag" +
+        (v.status === "limited" ? " tag--limited" : "") +
+        (out ? " tag--out" : ""),
       rate: u.money.format(v.rateDaily),
       seats: String(v.seats),
       transmission: v.transmission,

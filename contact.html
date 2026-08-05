@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en-AU">
+<html lang="en-AU" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact — Live Lavish</title>
 <meta name="description" content="Contact Live Lavish for premium self-drive hire in Sydney. Send an enquiry, or reach us by phone and email during business hours.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Raleway:wght@400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.remove("no-js");</script>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -25,7 +24,7 @@
       <a href="contact.html" aria-current="page">Contact</a>
     </nav>
     <div class="nav__actions">
-      <a class="pill pill--sm" href="booking.html">Book Now</a>
+      <a class="btn btn--sm" href="booking.html">Book Now</a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
         <span></span>
         <span class="sr-only">Menu</span>
@@ -49,7 +48,7 @@
 <main id="main">
 
   <!-- ================================================== HEADER -------- -->
-  <section class="hero hero--flat">
+  <section class="hero hero--page">
     <div class="container hero__inner">
       <div class="stack stack--28">
         <p class="crumbs"><a href="index.html">Home</a> · <span>Contact</span></p>
@@ -98,7 +97,7 @@
                 <textarea id="c-msg" name="message" placeholder="Dates, pickup point, and what the car is for." required></textarea>
               </div>
             </div>
-            <button class="pill" type="submit">Send enquiry</button>
+            <button class="btn" type="submit">Send enquiry</button>
             <p class="note">Your enquiry is saved on this device so you can refer back to it. In the live site it also reaches the team by email.</p>
           </form>
 
@@ -106,7 +105,7 @@
             <p class="eyebrow">Thank you</p>
             <h2 class="t-subheading">Enquiry received.</h2>
             <p class="t-body-sm muted" data-contact-success-note></p>
-            <div><a class="pill" href="fleet.html">Browse the fleet</a></div>
+            <div><a class="btn" href="fleet.html">Browse the fleet</a></div>
           </div>
         </div>
 
@@ -139,12 +138,12 @@
   </section>
 
   <!-- ================================================== FINAL CTA ----- -->
-  <section class="band band--obsidian">
+  <section class="band band--void">
     <div class="container stack stack--40">
       <h2 class="t-heading-lg reveal">Or just<br>start a booking.</h2>
-      <div class="hero__actions reveal">
-        <a class="pill" href="booking.html">Start a Booking</a>
-        <a class="pill" href="corporate.html">Corporate hire</a>
+      <div class="actions reveal">
+        <a class="btn" href="booking.html">Start a Booking</a>
+        <a class="btn" href="corporate.html">Corporate hire</a>
       </div>
     </div>
   </section>

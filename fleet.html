@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en-AU">
+<html lang="en-AU" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Fleet — Live Lavish</title>
 <meta name="description" content="Executive sedans and luxury SUVs available for self-drive hire in Sydney, with daily rates and inclusions shown up front.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Raleway:wght@400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.remove("no-js");</script>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -25,7 +24,7 @@
       <a href="contact.html">Contact</a>
     </nav>
     <div class="nav__actions">
-      <a class="pill pill--sm" href="booking.html">Book Now</a>
+      <a class="btn btn--sm" href="booking.html">Book Now</a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
         <span></span>
         <span class="sr-only">Menu</span>
@@ -49,19 +48,20 @@
 <main id="main">
 
   <section class="hero hero--short">
-    <div class="hero__media" aria-hidden="true"></div>
-    <div class="hero__scrim" aria-hidden="true"></div>
     <div class="container hero__inner">
       <div class="stack stack--28">
-        <p class="eyebrow" style="color:rgba(255,255,255,.7)">The fleet</p>
+        <p class="eyebrow">The fleet</p>
         <h1 class="t-heading-lg">Six vehicles.<br>All in Sydney.</h1>
         <p class="t-body hero__support">Filter by brand, category, seats or daily rate. Every rate shown includes 200 km per day and comprehensive insurance.</p>
       </div>
     </div>
   </section>
 
-  <section class="band band--paper band--tight">
-    <div class="container" data-fleet>
+  <!-- The listing band is a void so the photography can run edge to edge
+       against it. Filters and metadata stay inside the container; only
+       the photographs break out. -->
+  <section class="band band--void band--tight" data-fleet>
+    <div class="container">
 
       <!-- ------------------------------------------------------ FILTERS -->
       <div class="filters reveal">
@@ -103,24 +103,28 @@
           <div class="chips" data-chip-group="seats" role="group" aria-labelledby="f-seats-label"></div>
         </div>
 
-        <div class="hero__actions" style="align-items:center">
-          <button class="pill pill--on-light pill--sm" type="button" data-filter-reset>Clear filters</button>
+        <div class="actions" style="align-items:center">
+          <button class="btn btn--sm" type="button" data-filter-reset>Clear filters</button>
           <span class="t-label muted" data-fleet-count aria-live="polite">6 vehicles</span>
         </div>
 
         <p class="note" data-fleet-note>Set both dates to filter by real availability. Each vehicle has its own booked-out days.</p>
       </div>
+    </div>
 
-      <!-- ----------------------------------------------------- LISTINGS -->
-      <!-- Rendered from js/data.js by js/page-fleet.js. -->
-      <template id="tpl-vehicle-row">
-        <article class="vehicle-row reveal" data-vehicle>
-          <a data-attr="href:href,aria-label:viewLabel">
-            <div class="media" style="--ratio: 21 / 9">
-              <img class="media__img" loading="lazy" data-attr="src:image.src,alt:image.alt">
-              <span class="media__slot"><b data-field="image.src"></b><span data-field="image.slot"></span></span>
-            </div>
-          </a>
+    <!-- ----------------------------------------------------- LISTINGS -->
+    <!-- Rendered from js/data.js by js/page-fleet.js. The photograph sits
+         outside .container so it reaches both viewport edges; only the
+         metadata below it is constrained. -->
+    <template id="tpl-vehicle-row">
+      <article class="vehicle-row reveal" data-vehicle>
+        <a class="vehicle-row__media" data-attr="href:href,aria-label:viewLabel">
+          <div class="media" style="--ratio: 21 / 9">
+            <img class="media__img" loading="lazy" data-attr="src:image.src,alt:image.alt">
+            <span class="media__slot"><b data-field="image.src"></b><span data-field="image.slot"></span></span>
+          </div>
+        </a>
+        <div class="container">
           <div class="vehicle-row__meta">
             <div class="stack stack--8">
               <p class="t-label muted" data-field="categoryLabel"></p>
@@ -134,35 +138,33 @@
               <div><span class="spec__k">Included</span><span class="spec__v" data-field="included"></span></div>
             </div>
             <div class="vehicle-row__actions">
-              <a class="pill pill--on-light pill--sm" data-attr="href:href">View Vehicle</a>
-              <a class="pill pill--on-light pill--sm" data-attr="href:secondaryHref" data-field="secondaryLabel"></a>
+              <a class="btn btn--sm" data-attr="href:href">View Vehicle</a>
+              <a class="btn btn--sm" data-attr="href:secondaryHref" data-field="secondaryLabel"></a>
             </div>
           </div>
-        </article>
-      </template>
-
-      <div class="rows" style="margin-top:64px" data-fleet-list></div>
-
-      <div class="rows">
-
-        <div class="stack stack--14" data-fleet-empty hidden>
-          <h2 class="t-subheading">No vehicles match those filters.</h2>
-          <p class="t-body-sm muted">Clear a filter to see the rest of the fleet, or contact us and we will source a vehicle for your dates.</p>
         </div>
+      </article>
+    </template>
 
+    <div class="rows rows--bleed" style="margin-top:56px" data-fleet-list></div>
+
+    <div class="container">
+      <div class="stack stack--14" data-fleet-empty hidden>
+        <h2 class="t-subheading">No vehicles match those filters.</h2>
+        <p class="t-body-sm muted">Clear a filter to see the rest of the fleet, or contact us and we will source a vehicle for your dates.</p>
       </div>
 
-      <p class="note" style="margin-top:64px">All vehicles, rates, specifications and availability labels are editable sample content. Pricing is subject to confirmation.</p>
+      <p class="note" style="margin-top:64px">All vehicles, rates, specifications and availability are editable sample content. Pricing is subject to confirmation.</p>
     </div>
   </section>
 
-  <section class="band band--obsidian">
+  <section class="band band--void">
     <div class="container stack stack--40">
       <h2 class="t-heading-lg reveal">Can't see<br>the right car?</h2>
       <p class="t-body muted reveal" style="max-width:52ch">Tell us the dates and what the car is for. We will confirm what is available and hold it for 24 hours.</p>
-      <div class="hero__actions reveal">
-        <a class="pill pill--on-dark" href="contact.html">Contact the team</a>
-        <a class="pill pill--on-dark" href="corporate.html">Corporate hire</a>
+      <div class="actions reveal">
+        <a class="btn" href="contact.html">Contact the team</a>
+        <a class="btn" href="corporate.html">Corporate hire</a>
       </div>
     </div>
   </section>
