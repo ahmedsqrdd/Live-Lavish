@@ -64,6 +64,10 @@ body {
   text-rendering: optimizeLegibility;
 }
 img { display: block; max-width: 100%; }
+/* The UA's [hidden] rule is a bare attribute selector, so any class that
+   sets display (.stack, .summary__line, .extra…) silently beats it and the
+   element stays on screen. Needed for every empty state and success panel. */
+[hidden] { display: none !important; }
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 hr { border: 0; }
@@ -465,8 +469,10 @@ a:hover .media__img:not(.is-missing),
 .field__error {
   margin: 0; font-size: .8rem; line-height: 1.4;
   color: var(--color-obsidian); font-weight: 400;
+  /* Reserves one line so clearing a message never reflows the form —
+     see the note in js/validate.js clearError(). */
+  min-height: 1.4em;
 }
-.field__error[hidden] { display: none; }
 .field--invalid input,
 .field--invalid select,
 .field--invalid textarea { border-color: var(--fg); border-width: 2px; }

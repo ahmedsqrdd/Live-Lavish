@@ -109,7 +109,6 @@
     }
 
     el.textContent = message;
-    el.hidden = false;
     field.setAttribute("aria-invalid", "true");
 
     // Preserve any describedby the markup already had.
@@ -126,7 +125,12 @@
     var id = messageId(field);
     var el = document.getElementById(id);
 
-    if (el) { el.textContent = ""; el.hidden = true; }
+    /* The message is emptied but deliberately LEFT IN THE LAYOUT. Collapsing
+       it would reflow the form the instant a field is fixed on blur — which,
+       for the last remaining error, moves the submit button out from under
+       the pointer between mousedown and mouseup and silently swallows the
+       click. `.field__error` reserves one line, so nothing shifts. */
+    if (el) el.textContent = "";
     field.removeAttribute("aria-invalid");
 
     var described = (field.getAttribute("aria-describedby") || "")
