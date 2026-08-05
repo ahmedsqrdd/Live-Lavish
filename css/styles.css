@@ -436,6 +436,11 @@ body.menu-open .nav__toggle::after { transform: translateY(-5px) rotate(-45deg);
 .field input:focus, .field select:focus, .field textarea:focus {
   outline: none; border-color: var(--color-red);
 }
+/* A pointer user gets the quiet border shift; a keyboard user needs the
+   ring back, since the 1px border alone is a weak target indicator. */
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+  outline: 2px solid var(--color-red); outline-offset: 2px;
+}
 .field select {
   appearance: none;
   background-image:
@@ -772,9 +777,20 @@ a:hover .media__img:not(.is-missing),
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity var(--dur) var(--ease), transform 1.1s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: none; }
 
-/* Without JS the reveals never run, so the page would be blank.
-   Show everything and drop the animation entirely. */
+/* ------------------------------------------------- NO JS -- */
+/* <html class="no-js"> is stripped by an inline script in <head>, so
+   there is no flash when scripting is on. Used instead of <noscript>
+   because it is one mechanism for both the reveal fallback and the
+   data-driven page notices, and because it is testable.
+
+   Without this the reveals never run and most of every page stays at
+   opacity 0 — which was already true of the original site. */
 .no-js .reveal { opacity: 1; transform: none; }
+
+/* Notices for pages whose content is built from js/data.js and so
+   genuinely cannot render without scripting. */
+[data-nojs] { display: none; }
+.no-js [data-nojs] { display: block; }
 
 /* ============================================================
    RESPONSIVE

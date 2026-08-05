@@ -34,7 +34,14 @@ for (const page_ of PAGES) {
 
       await expect(page).toHaveTitle(/Live Lavish/);
       await expect(page.locator("main#main")).toHaveCount(1);
-      await expect(page.locator("h1")).toHaveCount(1);
+
+      /* Pages with alternate states (not-found panels, no-JS notices) carry
+         more than one h1 in the markup, but exactly one may ever be on
+         screen — that is the rule worth enforcing. */
+      const visibleH1s = await page.locator("h1").evaluateAll(
+        (els) => els.filter((el) => el.offsetParent !== null || getComputedStyle(el).position === "fixed").length
+      );
+      expect(visibleH1s, "visible <h1> elements").toBe(1);
       await expect(page.locator("a.skip-link")).toHaveAttribute("href", "#main");
       await expect(page.locator("html")).toHaveAttribute("lang", "en-AU");
     });

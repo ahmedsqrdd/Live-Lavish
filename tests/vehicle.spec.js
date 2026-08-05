@@ -14,7 +14,7 @@ test.describe("?id= routing", () => {
     test(`${v.id} renders its own content`, async ({ page }) => {
       await page.goto(`/vehicle.html?id=${v.id}`);
 
-      await expect(page.locator("h1")).toHaveText(v.name);
+      await expect(page.locator("[data-vehicle-body] h1")).toHaveText(v.name);
       await expect(page).toHaveTitle(new RegExp(v.name.replace(/[-[\]{}()*+?.,\\^$|#]/g, "\\$&")));
       await expect(page.locator("[data-vehicle-body]")).toBeVisible();
       await expect(page.locator("[data-vehicle-missing]")).toHaveCount(0);
@@ -40,7 +40,7 @@ test.describe("?id= routing", () => {
 
     await expect(page.locator("[data-vehicle-missing]")).toBeVisible();
     await expect(page.locator("[data-vehicle-body]")).toHaveCount(0);
-    await expect(page.locator("h1")).toContainText("can't find that vehicle");
+    await expect(page.locator("[data-vehicle-missing] h1")).toContainText("can't find that vehicle");
     await expect(page.getByRole("link", { name: "Browse the fleet" })).toBeVisible();
   });
 

@@ -219,3 +219,34 @@ test.describe("full-bleed photography", () => {
     }
   });
 });
+
+test.describe("no-JavaScript fallback", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("static pages still render their content", async ({ page }) => {
+    for (const path of ["/index.html", "/about.html", "/corporate.html", "/contact.html"]) {
+      await page.goto(path);
+      // .reveal starts at opacity 0 and is only revealed by JS, so without
+      // the .no-js guard most of every page would be invisible.
+      await expect(page.locator("h1").first(), `h1 on ${path}`).toBeVisible();
+      await expect(page.locator(".reveal").first()).toHaveCSS("opacity", "1");
+    }
+  });
+
+  test("data-driven pages explain themselves instead of rendering blank", async ({ page }) => {
+    await page.goto("/fleet.html");
+    await expect(page.locator("[data-nojs]")).toBeVisible();
+
+    await page.goto("/vehicle.html?id=range-rover-sport");
+    await expect(page.locator("[data-nojs]")).toBeVisible();
+    await expect(page.locator("[data-nojs] h1")).toContainText("need JavaScript");
+  });
+
+  test("the notice is hidden when scripting is on", async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: true });
+    const p = await ctx.newPage();
+    await p.goto("/fleet.html");
+    await expect(p.locator("[data-nojs]")).toBeHidden();
+    await ctx.close();
+  });
+});
