@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start a Booking — Live Lavish</title>
+<meta name="description" content="Request a booking with Live Lavish: choose a vehicle and dates, add extras, and send your details. Sydney premium self-drive hire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Raleway:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a class="nav__logo" href="index.html">Live Lavish</a>
+    <nav class="nav__menu" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="fleet.html">Fleet</a>
+      <a href="corporate.html">Corporate Hire</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="pill pill--sm" href="booking.html" aria-current="page">Book Now</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
+        <span></span>
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu-panel" id="menu-panel">
+  <div class="container stack">
+    <a href="index.html">Home</a>
+    <a href="fleet.html">Fleet</a>
+    <a href="vehicle.html">Vehicle detail</a>
+    <a href="corporate.html">Corporate Hire</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="booking.html">Book Now</a>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ================================================== HEADER -------- -->
+  <section class="hero hero--flat">
+    <div class="container hero__inner">
+      <div class="stack stack--28">
+        <p class="crumbs"><a href="index.html">Home</a> · <span>Book now</span></p>
+        <p class="eyebrow">Start a booking</p>
+        <h1 class="t-heading">Choose a car.<br>Pick your dates.</h1>
+        <p class="t-body muted">Send a booking request and we'll confirm availability and hold the vehicle for 24 hours. For a live price estimate on a specific car, open its page and use the date calendar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== BOOKING FORM -- -->
+  <section class="band band--paper band--tight">
+    <div class="container">
+      <div class="reveal" style="max-width:760px">
+        <form class="stack stack--28" data-mock-form="#booking-success" novalidate>
+
+          <div class="stack stack--14" style="width:100%">
+            <p class="eyebrow">1 · Vehicle &amp; dates</p>
+            <div class="form-grid">
+              <div class="field field--wide">
+                <label for="b-vehicle">Vehicle</label>
+                <select id="b-vehicle" name="vehicle">
+                  <option value="">Select a vehicle</option>
+                  <option>Mercedes-Benz C-Class — $289/day</option>
+                  <option>BMW 5 Series — $349/day</option>
+                  <option>Range Rover Sport — $549/day</option>
+                  <option>Porsche Macan — $479/day</option>
+                  <option>Audi Q8 — $459/day</option>
+                  <option>Mercedes-Benz GLE — $429/day</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="b-pickup">Pickup date</label>
+                <input type="date" id="b-pickup" name="pickup">
+              </div>
+              <div class="field">
+                <label for="b-return">Return date</label>
+                <input type="date" id="b-return" name="return">
+              </div>
+            </div>
+          </div>
+
+          <div class="stack stack--14" style="width:100%">
+            <p class="eyebrow">2 · Optional extras</p>
+            <div class="extras">
+              <label class="extra"><input type="checkbox"><span>Additional driver</span><span class="muted">$25 / day</span></label>
+              <label class="extra"><input type="checkbox"><span>Airport delivery</span><span class="muted">$80</span></label>
+              <label class="extra"><input type="checkbox"><span>Child seat</span><span class="muted">$15 / day</span></label>
+              <label class="extra"><input type="checkbox"><span>Reduced insurance excess</span><span class="muted">$45 / day</span></label>
+            </div>
+          </div>
+
+          <div class="stack stack--14" style="width:100%">
+            <p class="eyebrow">3 · Your details</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="b-name">Full name</label>
+                <input type="text" id="b-name" name="name" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="b-email">Email</label>
+                <input type="email" id="b-email" name="email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="b-phone">Phone</label>
+                <input type="tel" id="b-phone" name="phone" autocomplete="tel">
+              </div>
+              <div class="field">
+                <label for="b-pickup-point">Pickup point</label>
+                <select id="b-pickup-point" name="pickup-point">
+                  <option>Sydney CBD (by appointment)</option>
+                  <option>Sydney Airport (+$80)</option>
+                  <option>Hotel / address (+$80)</option>
+                </select>
+              </div>
+              <div class="field field--wide">
+                <label for="b-notes">Notes</label>
+                <textarea id="b-notes" name="notes" placeholder="Anything we should know — interstate travel, additional drivers, timing."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <button class="pill pill--block" type="submit">Request booking</button>
+          <p class="note">This prototype does not process payments or reserve a vehicle. Submitting shows a sample confirmation only. A deposit is pre-authorised at handover in the completed site.</p>
+        </form>
+
+        <div class="success" id="booking-success" hidden>
+          <p class="eyebrow">Request received</p>
+          <h2 class="t-subheading">We'll confirm shortly.</h2>
+          <p class="t-body-sm muted">In the completed site your request would reach the team, who'd confirm availability and hold the vehicle for 24 hours. This is a prototype, so nothing was actually reserved.</p>
+          <div class="hero__actions">
+            <a class="pill" href="fleet.html">Back to the fleet</a>
+            <a class="pill" href="vehicle.html#availability">See a live price estimate</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== REASSURANCE --- -->
+  <section class="band band--obsidian">
+    <div class="container">
+      <div class="steps">
+        <div class="reveal">
+          <span class="step__num">01</span>
+          <h3 class="t-body" style="margin-bottom:14px">No payment now</h3>
+          <p class="t-body-sm muted">Requesting costs nothing and holds nothing to your card. We confirm first, then arrange payment.</p>
+        </div>
+        <div class="reveal" data-delay="120">
+          <span class="step__num">02</span>
+          <h3 class="t-body" style="margin-bottom:14px">Held for 24 hours</h3>
+          <p class="t-body-sm muted">Once confirmed, the vehicle is held for a full day while you finalise details.</p>
+        </div>
+        <div class="reveal" data-delay="240">
+          <span class="step__num">03</span>
+          <h3 class="t-body" style="margin-bottom:14px">Clear from the start</h3>
+          <p class="t-body-sm muted">Rate, deposit and kilometre allowance are confirmed in writing before anything is charged.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__col">
+        <h3>Live Lavish</h3>
+        <p>Premium self-drive vehicle hire.<br>Sydney, New South Wales.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Browse</h3>
+        <a href="fleet.html">Fleet</a>
+        <a href="vehicle.html">Vehicle detail</a>
+        <a href="booking.html">Book now</a>
+        <a href="corporate.html">Corporate hire</a>
+      </div>
+      <div class="footer__col">
+        <h3>Company</h3>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+      <div class="footer__col">
+        <h3>Contact</h3>
+        <p>[Phone placeholder]</p>
+        <p>[Email placeholder]</p>
+        <p>Mon–Fri 8:00–18:00<br>Sat 9:00–15:00</p>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p class="note">© <span data-year>2026</span> Live Lavish. Prototype — not a live booking service.</p>
+      <p class="note">Sample content · Simulated availability · Pricing subject to confirmation · No payments processed</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

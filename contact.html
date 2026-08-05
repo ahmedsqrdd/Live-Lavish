@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Live Lavish</title>
+<meta name="description" content="Contact Live Lavish for premium self-drive hire in Sydney. Send an enquiry, or reach us by phone and email during business hours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Raleway:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a class="nav__logo" href="index.html">Live Lavish</a>
+    <nav class="nav__menu" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="fleet.html">Fleet</a>
+      <a href="corporate.html">Corporate Hire</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="pill pill--sm" href="booking.html">Book Now</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
+        <span></span>
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu-panel" id="menu-panel">
+  <div class="container stack">
+    <a href="index.html">Home</a>
+    <a href="fleet.html">Fleet</a>
+    <a href="vehicle.html">Vehicle detail</a>
+    <a href="corporate.html">Corporate Hire</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="booking.html">Book Now</a>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ================================================== HEADER -------- -->
+  <section class="hero hero--flat">
+    <div class="container hero__inner">
+      <div class="stack stack--28">
+        <p class="crumbs"><a href="index.html">Home</a> · <span>Contact</span></p>
+        <p class="eyebrow">Contact</p>
+        <h1 class="t-heading">Tell us what<br>you need.</h1>
+        <p class="t-body muted">Send the dates and what the car is for. We reply within one business day — usually the same day if you write during business hours.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== FORM + DETAILS -->
+  <section class="band band--paper band--tight">
+    <div class="container">
+      <div class="contact-cols">
+
+        <!-- form -->
+        <div class="reveal">
+          <form class="stack stack--28" data-mock-form="#contact-success" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="c-name">Full name</label>
+                <input type="text" id="c-name" name="name" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="c-email">Email</label>
+                <input type="email" id="c-email" name="email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="c-phone">Phone</label>
+                <input type="tel" id="c-phone" name="phone" autocomplete="tel">
+              </div>
+              <div class="field">
+                <label for="c-vehicle">Vehicle of interest</label>
+                <select id="c-vehicle" name="vehicle">
+                  <option value="">No preference</option>
+                  <option>Mercedes-Benz C-Class</option>
+                  <option>BMW 5 Series</option>
+                  <option>Range Rover Sport</option>
+                  <option>Porsche Macan</option>
+                  <option>Audi Q8</option>
+                  <option>Mercedes-Benz GLE</option>
+                </select>
+              </div>
+              <div class="field field--wide">
+                <label for="c-msg">What do you need?</label>
+                <textarea id="c-msg" name="message" placeholder="Dates, pickup point, and what the car is for."></textarea>
+              </div>
+            </div>
+            <button class="pill" type="submit">Send enquiry</button>
+            <p class="note">This prototype does not send email or store data. Submitting shows a sample confirmation only.</p>
+          </form>
+
+          <div class="success" id="contact-success" hidden>
+            <p class="eyebrow">Thank you</p>
+            <h2 class="t-subheading">Enquiry received.</h2>
+            <p class="t-body-sm muted">In the completed site this would reach the team and you'd get a confirmation by email. For now it's a prototype, so nothing was actually sent.</p>
+            <div><a class="pill" href="fleet.html">Browse the fleet</a></div>
+          </div>
+        </div>
+
+        <!-- details -->
+        <aside class="stack stack--40 reveal" data-delay="120">
+          <div class="stack stack--8">
+            <p class="eyebrow">Studio</p>
+            <p class="t-body-sm muted">Sydney CBD, by appointment<br>New South Wales, Australia</p>
+          </div>
+          <div class="stack stack--8">
+            <p class="eyebrow">Phone</p>
+            <p class="t-body-sm muted">[Phone placeholder]</p>
+          </div>
+          <div class="stack stack--8">
+            <p class="eyebrow">Email</p>
+            <p class="t-body-sm muted">[Email placeholder]</p>
+          </div>
+          <div class="stack stack--8">
+            <p class="eyebrow">Hours</p>
+            <p class="t-body-sm muted">Mon–Fri 8:00–18:00<br>Sat 9:00–15:00<br>Sun by arrangement</p>
+          </div>
+          <div class="stack stack--8">
+            <p class="eyebrow">Delivery</p>
+            <p class="t-body-sm muted">Sydney Airport, hotels and metropolitan addresses from $80 each way.</p>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== FINAL CTA ----- -->
+  <section class="band band--obsidian">
+    <div class="container stack stack--40">
+      <h2 class="t-heading-lg reveal">Or just<br>start a booking.</h2>
+      <div class="hero__actions reveal">
+        <a class="pill" href="booking.html">Start a Booking</a>
+        <a class="pill" href="corporate.html">Corporate hire</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__col">
+        <h3>Live Lavish</h3>
+        <p>Premium self-drive vehicle hire.<br>Sydney, New South Wales.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Browse</h3>
+        <a href="fleet.html">Fleet</a>
+        <a href="vehicle.html">Vehicle detail</a>
+        <a href="booking.html">Book now</a>
+        <a href="corporate.html">Corporate hire</a>
+      </div>
+      <div class="footer__col">
+        <h3>Company</h3>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+      <div class="footer__col">
+        <h3>Contact</h3>
+        <p>[Phone placeholder]</p>
+        <p>[Email placeholder]</p>
+        <p>Mon–Fri 8:00–18:00<br>Sat 9:00–15:00</p>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p class="note">© <span data-year>2026</span> Live Lavish. Prototype — not a live booking service.</p>
+      <p class="note">Sample content · Simulated availability · Pricing subject to confirmation · No payments processed</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

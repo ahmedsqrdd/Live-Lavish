@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fleet — Live Lavish</title>
+<meta name="description" content="Executive sedans and luxury SUVs available for self-drive hire in Sydney, with daily rates and inclusions shown up front.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Raleway:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a class="nav__logo" href="index.html">Live Lavish</a>
+    <nav class="nav__menu" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="fleet.html" aria-current="page">Fleet</a>
+      <a href="corporate.html">Corporate Hire</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="pill pill--sm" href="booking.html">Book Now</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
+        <span></span>
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu-panel" id="menu-panel">
+  <div class="container stack">
+    <a href="index.html">Home</a>
+    <a href="fleet.html">Fleet</a>
+    <a href="vehicle.html">Vehicle detail</a>
+    <a href="corporate.html">Corporate Hire</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="booking.html">Book Now</a>
+  </div>
+</div>
+
+<main id="main">
+
+  <section class="hero hero--short">
+    <div class="hero__media" aria-hidden="true"></div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <div class="stack stack--28">
+        <p class="eyebrow" style="color:rgba(255,255,255,.7)">The fleet</p>
+        <h1 class="t-heading-lg">Six vehicles.<br>All in Sydney.</h1>
+        <p class="t-body hero__support">Filter by brand, category, seats or daily rate. Every rate shown includes 200 km per day and comprehensive insurance.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--paper band--tight">
+    <div class="container" data-fleet>
+
+      <!-- ------------------------------------------------------ FILTERS -->
+      <div class="filters reveal">
+        <div class="fields fields--3">
+          <div class="field">
+            <label for="f-pickup">Pickup date</label>
+            <input type="date" id="f-pickup">
+          </div>
+          <div class="field">
+            <label for="f-return">Return date</label>
+            <input type="date" id="f-return">
+          </div>
+          <div class="field">
+            <label for="f-price">Maximum daily rate</label>
+            <select id="f-price" data-filter-price>
+              <option value="">Any rate</option>
+              <option value="300">Up to $300</option>
+              <option value="400">Up to $400</option>
+              <option value="500">Up to $500</option>
+              <option value="600">Up to $600</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="t-label muted">Brand</span>
+          <div class="chips">
+            <button class="chip" type="button" data-group="brand" data-value="mercedes" aria-pressed="false">Mercedes-Benz</button>
+            <button class="chip" type="button" data-group="brand" data-value="bmw" aria-pressed="false">BMW</button>
+            <button class="chip" type="button" data-group="brand" data-value="landrover" aria-pressed="false">Land Rover</button>
+            <button class="chip" type="button" data-group="brand" data-value="porsche" aria-pressed="false">Porsche</button>
+            <button class="chip" type="button" data-group="brand" data-value="audi" aria-pressed="false">Audi</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="t-label muted">Category</span>
+          <div class="chips">
+            <button class="chip" type="button" data-group="category" data-value="sedan" aria-pressed="false">Executive sedan</button>
+            <button class="chip" type="button" data-group="category" data-value="suv" aria-pressed="false">Luxury SUV</button>
+            <button class="chip" type="button" data-group="category" data-value="performance" aria-pressed="false">Performance</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="t-label muted">Seats</span>
+          <div class="chips">
+            <button class="chip" type="button" data-group="seats" data-value="5" aria-pressed="false">5 seats</button>
+            <button class="chip" type="button" data-group="seats" data-value="7" aria-pressed="false">7 seats</button>
+          </div>
+        </div>
+
+        <div class="hero__actions" style="align-items:center">
+          <button class="pill pill--on-light pill--sm" type="button" data-filter-reset>Clear filters</button>
+          <span class="t-label muted" data-fleet-count>6 vehicles</span>
+        </div>
+
+        <p class="note">Filtering is demonstrated locally. In the completed site, availability labels update against the selected dates.</p>
+      </div>
+
+      <!-- ----------------------------------------------------- LISTINGS -->
+      <div class="rows" style="margin-top:64px">
+
+        <article class="vehicle-row reveal" data-vehicle data-brand="mercedes" data-category="sedan" data-price="289" data-seats="5">
+          <a href="vehicle.html" aria-label="View the Mercedes-Benz C-Class">
+            <div class="media" style="--ratio: 21 / 9">
+              <img class="media__img" src="images/fleet/mercedes-c-class-01.jpg" alt="Mercedes-Benz C-Class" loading="lazy">
+              <span class="media__slot"><b>images/fleet/mercedes-c-class-01.jpg</b>2400 × 1029 · wide crop, vehicle centred</span>
+            </div>
+          </a>
+          <div class="vehicle-row__meta">
+            <div class="stack stack--8">
+              <p class="t-label muted">Executive sedan</p>
+              <h2 class="t-subheading">Mercedes-Benz C-Class</h2>
+              <span class="status">Available</span>
+            </div>
+            <div class="specs specs--4">
+              <div><span class="spec__k">Daily rate</span><span class="spec__v">$289</span></div>
+              <div><span class="spec__k">Seats</span><span class="spec__v">5</span></div>
+              <div><span class="spec__k">Transmission</span><span class="spec__v">Automatic</span></div>
+              <div><span class="spec__k">Included</span><span class="spec__v">200 km / day</span></div>
+            </div>
+            <div class="vehicle-row__actions">
+              <a class="pill pill--on-light pill--sm" href="vehicle.html">View Vehicle</a>
+              <a class="pill pill--on-light pill--sm" href="vehicle.html#availability">Check Availability</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="vehicle-row reveal" data-vehicle data-brand="bmw" data-category="sedan" data-price="349" data-seats="5">
+          <a href="vehicle.html" aria-label="View the BMW 5 Series">
+            <div class="media" style="--ratio: 21 / 9">
+              <img class="media__img" src="images/fleet/bmw-5-series-01.jpg" alt="BMW 5 Series" loading="lazy">
+              <span class="media__slot"><b>images/fleet/bmw-5-series-01.jpg</b>2400 × 1029 · wide crop, vehicle centred</span>
+            </div>
+          </a>
+          <div class="vehicle-row__meta">
+            <div class="stack stack--8">
+              <p class="t-label muted">Executive sedan</p>
+              <h2 class="t-subheading">BMW 5 Series</h2>
+              <span class="status">Available</span>
+            </div>
+            <div class="specs specs--4">
+              <div><span class="spec__k">Daily rate</span><span class="spec__v">$349</span></div>
+              <div><span class="spec__k">Seats</span><span class="spec__v">5</span></div>
+              <div><span class="spec__k">Transmission</span><span class="spec__v">Automatic</span></div>
+              <div><span class="spec__k">Included</span><span class="spec__v">200 km / day</span></div>
+            </div>
+            <div class="vehicle-row__actions">
+              <a class="pill pill--on-light pill--sm" href="vehicle.html">View Vehicle</a>
+              <a class="pill pill--on-light pill--sm" href="vehicle.html#availability">Check Availability</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="vehicle-row reveal" data-vehicle data-brand="landrover" data-category="suv" data-price="549" data-seats="5">
+          <a href="vehicle.html" aria-label="View the Range Rover Sport">
+            <div class="media" style="--ratio: 21 / 9">
+              <img class="media__img" src="images/fleet/range-rover-sport-01.jpg" alt="Range Rover Sport" loading="lazy">
+              <span class="media__slot"><b>images/fleet/range-rover-sport-01.jpg</b>2400 × 1029 · wide crop, vehicle centred</span>
+            </div>
+          </a>
+          <div class="vehicle-row__meta">
+            <div class="stack stack--8">
+              <p class="t-label muted">Luxury SUV</p>
+              <h2 class="t-subheading">Range Rover Sport</h2>
+              <span class="status status--limited">Limited availability</span>
+            </div>
+            <div class="specs specs--4">
+              <div><span class="spec__k">Daily rate</span><span class="spec__v">$549</span></div>
+              <div><span class="spec__k">Seats</span><span class="spec__v">5</span></div>
+              <div><span class="spec__k">Transmission</span><span class="spec__v">Automatic</span></div>
+              <div><span class="spec__k">Included</span><span class="spec__v">200 km / day</span></div>
+            </div>
+            <div class="vehicle-row__actions">
+              <a class="pill pill--on-light pill--sm" href="vehicle.html">View Vehicle</a>
+              <a class="pill pill--on-light pill--sm" href="vehicle.html#availability">Check Availability</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="vehicle-row reveal" data-vehicle data-brand="porsche" data-category="performance" data-price="479" data-seats="5">
+          <a href="vehicle.html" aria-label="View the Porsche Macan">
+            <div class="media" style="--ratio: 21 / 9">
+              <img class="media__img" src="images/fleet/porsche-macan-01.jpg" alt="Porsche Macan" loading="lazy">
+              <span class="media__slot"><b>images/fleet/porsche-macan-01.jpg</b>2400 × 1029 · wide crop, vehicle centred</span>
+            </div>
+          </a>
+          <div class="vehicle-row__meta">
+            <div class="stack stack--8">
+              <p class="t-label muted">Performance SUV</p>
+              <h2 class="t-subheading">Porsche Macan</h2>
+              <span class="status">Available</span>
+            </div>
+            <div class="specs specs--4">
+              <div><span class="spec__k">Daily rate</span><span class="spec__v">$479</span></div>
+              <div><span class="spec__k">Seats</span><span class="spec__v">5</span></div>
+              <div><span class="spec__k">Transmission</span><span class="spec__v">Automatic</span></div>
+              <div><span class="spec__k">Included</span><span class="spec__v">200 km / day</span></div>
+            </div>
+            <div class="vehicle-row__actions">
+              <a class="pill pill--on-light pill--sm" href="vehicle.html">View Vehicle</a>
+              <a class="pill pill--on-light pill--sm" href="vehicle.html#availability">Check Availability</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="vehicle-row reveal" data-vehicle data-brand="audi" data-category="suv" data-price="459" data-seats="5">
+          <a href="vehicle.html" aria-label="View the Audi Q8">
+            <div class="media" style="--ratio: 21 / 9">
+              <img class="media__img" src="images/fleet/audi-q8-01.jpg" alt="Audi Q8" loading="lazy">
+              <span class="media__slot"><b>images/fleet/audi-q8-01.jpg</b>2400 × 1029 · wide crop, vehicle centred</span>
+            </div>
+          </a>
+          <div class="vehicle-row__meta">
+            <div class="stack stack--8">
+              <p class="t-label muted">Luxury SUV</p>
+              <h2 class="t-subheading">Audi Q8</h2>
+              <span class="status status--out">Unavailable for selected dates</span>
+            </div>
+            <div class="specs specs--4">
+              <div><span class="spec__k">Daily rate</span><span class="spec__v">$459</span></div>
+              <div><span class="spec__k">Seats</span><span class="spec__v">5</span></div>
+              <div><span class="spec__k">Transmission</span><span class="spec__v">Automatic</span></div>
+              <div><span class="spec__k">Included</span><span class="spec__v">200 km / day</span></div>
+            </div>
+            <div class="vehicle-row__actions">
+              <a class="pill pill--on-light pill--sm" href="vehicle.html">View Vehicle</a>
+              <a class="pill pill--on-light pill--sm" href="contact.html">Join Waitlist</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="vehicle-row reveal" data-vehicle data-brand="mercedes" data-category="suv" data-price="429" data-seats="7">
+          <a href="vehicle.html" aria-label="View the Mercedes-Benz GLE">
+            <div class="media" style="--ratio: 21 / 9">
+              <img class="media__img" src="images/fleet/mercedes-gle-01.jpg" alt="Mercedes-Benz GLE" loading="lazy">
+              <span class="media__slot"><b>images/fleet/mercedes-gle-01.jpg</b>2400 × 1029 · wide crop, vehicle centred</span>
+            </div>
+          </a>
+          <div class="vehicle-row__meta">
+            <div class="stack stack--8">
+              <p class="t-label muted">Luxury SUV</p>
+              <h2 class="t-subheading">Mercedes-Benz GLE</h2>
+              <span class="status">Available</span>
+            </div>
+            <div class="specs specs--4">
+              <div><span class="spec__k">Daily rate</span><span class="spec__v">$429</span></div>
+              <div><span class="spec__k">Seats</span><span class="spec__v">7</span></div>
+              <div><span class="spec__k">Transmission</span><span class="spec__v">Automatic</span></div>
+              <div><span class="spec__k">Included</span><span class="spec__v">200 km / day</span></div>
+            </div>
+            <div class="vehicle-row__actions">
+              <a class="pill pill--on-light pill--sm" href="vehicle.html">View Vehicle</a>
+              <a class="pill pill--on-light pill--sm" href="vehicle.html#availability">Check Availability</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="stack stack--14" data-fleet-empty hidden>
+          <h2 class="t-subheading">No vehicles match those filters.</h2>
+          <p class="t-body-sm muted">Clear a filter to see the rest of the fleet, or contact us and we will source a vehicle for your dates.</p>
+        </div>
+
+      </div>
+
+      <p class="note" style="margin-top:64px">All vehicles, rates, specifications and availability labels are editable sample content. Pricing is subject to confirmation.</p>
+    </div>
+  </section>
+
+  <section class="band band--obsidian">
+    <div class="container stack stack--40">
+      <h2 class="t-heading-lg reveal">Can't see<br>the right car?</h2>
+      <p class="t-body muted reveal" style="max-width:52ch">Tell us the dates and what the car is for. We will confirm what is available and hold it for 24 hours.</p>
+      <div class="hero__actions reveal">
+        <a class="pill pill--on-dark" href="contact.html">Contact the team</a>
+        <a class="pill pill--on-dark" href="corporate.html">Corporate hire</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__col">
+        <h3>Live Lavish</h3>
+        <p>Premium self-drive vehicle hire.<br>Sydney, New South Wales.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Browse</h3>
+        <a href="fleet.html">Fleet</a>
+        <a href="vehicle.html">Vehicle detail</a>
+        <a href="booking.html">Book now</a>
+        <a href="corporate.html">Corporate hire</a>
+      </div>
+      <div class="footer__col">
+        <h3>Company</h3>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+      <div class="footer__col">
+        <h3>Contact</h3>
+        <p>[Phone placeholder]</p>
+        <p>[Email placeholder]</p>
+        <p>Mon–Fri 8:00–18:00<br>Sat 9:00–15:00</p>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p class="note">© <span data-year>2026</span> Live Lavish. Prototype — not a live booking service.</p>
+      <p class="note">Sample content · Simulated availability · Pricing subject to confirmation · No payments processed</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

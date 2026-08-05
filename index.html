@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Lavish — Luxury car hire, made effortless</title>
+<meta name="description" content="Premium self-drive vehicles with transparent pricing, flexible hire periods and a straightforward booking process. Sydney.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Raleway:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a class="nav__logo" href="index.html">Live Lavish</a>
+    <nav class="nav__menu" aria-label="Primary">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="fleet.html">Fleet</a>
+      <a href="corporate.html">Corporate Hire</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="pill pill--sm" href="booking.html">Book Now</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
+        <span></span>
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu-panel" id="menu-panel">
+  <div class="container stack">
+    <a href="index.html">Home</a>
+    <a href="fleet.html">Fleet</a>
+    <a href="vehicle.html">Vehicle detail</a>
+    <a href="corporate.html">Corporate Hire</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="booking.html">Book Now</a>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ============================================================ HERO -- -->
+  <section class="hero">
+    <div class="hero__media" aria-hidden="true"></div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+
+    <svg class="badge" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <path id="badge-circle" d="M50,50 m-33,0 a33,33 0 1,1 66,0 a33,33 0 1,1 -66,0"></path>
+      </defs>
+      <text><textPath href="#badge-circle">SCROLL DOWN · SCROLL DOWN · </textPath></text>
+    </svg>
+
+    <div class="container hero__inner">
+      <div class="stack stack--28">
+        <h1 class="t-display hero__copy">Luxury car hire, made effortless.</h1>
+        <p class="t-body hero__support">Premium self-drive vehicles with transparent pricing, flexible hire periods and a booking process that takes about three minutes.</p>
+      </div>
+      <div class="hero__actions">
+        <a class="pill pill--on-dark" href="fleet.html">View Our Fleet</a>
+        <a class="pill pill--on-dark" href="#availability">Check Availability</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================== AVAILABILITY -- -->
+  <section class="band band--paper band--tight" id="availability">
+    <div class="container">
+      <form class="search-bar reveal" data-mock-search="fleet.html">
+        <div class="field">
+          <label for="pickup-date">Pickup date</label>
+          <input type="date" id="pickup-date" name="pickup-date">
+        </div>
+        <div class="field">
+          <label for="return-date">Return date</label>
+          <input type="date" id="return-date" name="return-date">
+        </div>
+        <div class="field">
+          <label for="category">Vehicle category</label>
+          <select id="category" name="category">
+            <option value="">All vehicles</option>
+            <option value="sedan">Executive sedan</option>
+            <option value="suv">Luxury SUV</option>
+            <option value="performance">Performance</option>
+          </select>
+        </div>
+        <button class="pill pill--on-light" type="submit">Search availability</button>
+      </form>
+      <p class="note" style="margin-top:28px">Availability in this prototype is simulated. The live site will check the real fleet calendar.</p>
+    </div>
+  </section>
+
+  <!-- =================================================== FEATURED FLEET -->
+  <section class="band band--paper" id="fleet">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Selected fleet</p>
+        <h2 class="t-heading">Six cars. Each one handed over ready to drive.</h2>
+        <p class="t-body muted">Executive sedans and luxury SUVs, none older than three years, serviced on schedule and detailed before every hire.</p>
+      </div>
+
+      <div class="rows">
+
+        <article class="row reveal">
+          <div class="row__media">
+            <a href="vehicle.html" aria-label="View the Range Rover Sport">
+              <div class="media" style="--ratio: 3 / 2">
+                <img class="media__img" src="images/fleet/range-rover-sport-01.jpg" alt="Range Rover Sport" loading="lazy">
+                <span class="media__slot"><b>images/fleet/range-rover-sport-01.jpg</b>2000 × 1333 · three-quarter front, plain background</span>
+              </div>
+            </a>
+          </div>
+          <div class="row__body stack stack--28">
+            <div class="stack stack--8">
+              <p class="t-label muted">Luxury SUV</p>
+              <h3 class="t-subheading">Range Rover Sport</h3>
+            </div>
+            <p class="t-body-sm muted">The default choice for client collection and weekend trips. Air suspension, quiet cabin, generous boot space for four with luggage.</p>
+            <div class="price">
+              <span class="price__amount">$549</span>
+              <span class="price__unit">per day · sample rate</span>
+            </div>
+            <div class="specs">
+              <div><span class="spec__k">Transmission</span><span class="spec__v">Automatic</span></div>
+              <div><span class="spec__k">Seats</span><span class="spec__v">5</span></div>
+            </div>
+            <a class="pill pill--on-light" href="vehicle.html">View Vehicle</a>
+          </div>
+        </article>
+
+        <article class="row row--flip reveal">
+          <div class="row__media">
+            <a href="vehicle.html" aria-label="View the Mercedes-Benz C-Class">
+              <div class="media" style="--ratio: 3 / 2">
+                <img class="media__img" src="images/fleet/mercedes-c-class-01.jpg" alt="Mercedes-Benz C-Class" loading="lazy">
+                <span class="media__slot"><b>images/fleet/mercedes-c-class-01.jpg</b>2000 × 1333 · three-quarter front, plain background</span>
+              </div>
+            </a>
+          </div>
+          <div class="row__body stack stack--28">
+            <div class="stack stack--8">
+              <p class="t-label muted">Executive sedan</p>
+              <h3 class="t-subheading">Mercedes-Benz C-Class</h3>
+            </div>
+            <p class="t-body-sm muted">The most requested car in the fleet. Right-sized for city meetings, easy to park, and priced for multi-day corporate hire.</p>
+            <div class="price">
+              <span class="price__amount">$289</span>
+              <span class="price__unit">per day · sample rate</span>
+            </div>
+            <div class="specs">
+              <div><span class="spec__k">Transmission</span><span class="spec__v">Automatic</span></div>
+              <div><span class="spec__k">Seats</span><span class="spec__v">5</span></div>
+            </div>
+            <a class="pill pill--on-light" href="vehicle.html">View Vehicle</a>
+          </div>
+        </article>
+
+        <article class="row reveal">
+          <div class="row__media">
+            <a href="vehicle.html" aria-label="View the Porsche Macan">
+              <div class="media" style="--ratio: 3 / 2">
+                <img class="media__img" src="images/fleet/porsche-macan-01.jpg" alt="Porsche Macan" loading="lazy">
+                <span class="media__slot"><b>images/fleet/porsche-macan-01.jpg</b>2000 × 1333 · three-quarter front, plain background</span>
+              </div>
+            </a>
+          </div>
+          <div class="row__body stack stack--28">
+            <div class="stack stack--8">
+              <p class="t-label muted">Performance SUV</p>
+              <h3 class="t-subheading">Porsche Macan</h3>
+            </div>
+            <p class="t-body-sm muted">Compact enough for the city, quick enough for the drive out of it. Popular for weekend hires and events.</p>
+            <div class="price">
+              <span class="price__amount">$479</span>
+              <span class="price__unit">per day · sample rate</span>
+            </div>
+            <div class="specs">
+              <div><span class="spec__k">Transmission</span><span class="spec__v">Automatic</span></div>
+              <div><span class="spec__k">Seats</span><span class="spec__v">5</span></div>
+            </div>
+            <a class="pill pill--on-light" href="vehicle.html">View Vehicle</a>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="stack stack--28" style="margin-top:68px">
+        <hr class="hairline">
+        <div class="hero__actions">
+          <a class="pill pill--on-light" href="fleet.html">See all six vehicles</a>
+        </div>
+        <p class="note">Vehicles, rates and specifications are editable sample content.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== HOW IT WORKS -->
+  <section class="band band--obsidian">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">How it works</p>
+        <h2 class="t-heading">Three steps, start to keys.</h2>
+      </div>
+      <div class="steps">
+        <div class="reveal">
+          <span class="step__num">01</span>
+          <h3 class="t-body" style="margin-bottom:14px">Choose your vehicle</h3>
+          <p class="t-body-sm muted">Browse the fleet with full daily rates, kilometre allowances and specifications shown up front.</p>
+        </div>
+        <div class="reveal" data-delay="120">
+          <span class="step__num">02</span>
+          <h3 class="t-body" style="margin-bottom:14px">Select your rental dates</h3>
+          <p class="t-body-sm muted">Pick your dates and pickup point. The total, deposit and any extras are calculated as you go.</p>
+        </div>
+        <div class="reveal" data-delay="240">
+          <span class="step__num">03</span>
+          <h3 class="t-body" style="margin-bottom:14px">Confirm your booking</h3>
+          <p class="t-body-sm muted">Confirm online and receive your booking reference, pickup details and driver checklist by email.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== WHY LIVE LAVISH -->
+  <section class="band band--paper">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Why Live Lavish</p>
+        <h2 class="t-heading">Fewer surprises, better cars.</h2>
+      </div>
+      <ul class="lines">
+        <li class="reveal">
+          <h3 class="t-body">Premium vehicle selection</h3>
+          <p class="t-body-sm muted">Executive sedans and luxury SUVs from Mercedes-Benz, BMW, Land Rover, Porsche and Audi. Nothing in the fleet is over three years old.</p>
+        </li>
+        <li class="reveal">
+          <h3 class="t-body">Transparent pricing</h3>
+          <p class="t-body-sm muted">The daily rate, security deposit and kilometre allowance are shown before you book. Nothing is added at handover.</p>
+        </li>
+        <li class="reveal">
+          <h3 class="t-body">Flexible hire periods</h3>
+          <p class="t-body-sm muted">From two days to several months. Weekly and monthly rates apply automatically once the duration qualifies.</p>
+        </li>
+        <li class="reveal">
+          <h3 class="t-body">Professional support</h3>
+          <p class="t-body-sm muted">One contact from booking through to return, reachable seven days a week during business hours.</p>
+        </li>
+        <li class="reveal">
+          <h3 class="t-body">Simple online booking</h3>
+          <p class="t-body-sm muted">Choose a car, select dates, confirm. No phone calls required and no account to create.</p>
+        </li>
+        <li class="reveal">
+          <h3 class="t-body">Carefully maintained vehicles</h3>
+          <p class="t-body-sm muted">Serviced to manufacturer schedule, inspected between hires and professionally detailed before every handover.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======================================================== CORPORATE -->
+  <section class="band band--obsidian">
+    <div class="container">
+      <div class="row reveal">
+        <div class="row__media">
+          <div class="media media--dark" style="--ratio: 4 / 3">
+            <img class="media__img" src="images/corporate/corporate-01.jpg" alt="Executive sedan at a corporate pickup" loading="lazy">
+            <span class="media__slot"><b>images/corporate/corporate-01.jpg</b>1800 × 1350 · vehicle at office forecourt or hotel entrance</span>
+          </div>
+        </div>
+        <div class="row__body stack stack--28">
+          <p class="eyebrow">Corporate hire</p>
+          <h2 class="t-heading-sm">Set up an account and stop re-entering details.</h2>
+          <p class="t-body-sm muted">For teams that hire regularly: saved driver profiles, monthly invoicing, priority allocation at short notice, and multiple drivers on a single agreement. Delivery to your office, a hotel or Sydney Airport.</p>
+          <ul class="stack stack--8 t-body-sm muted">
+            <li>— Short-term and recurring hire</li>
+            <li>— Consolidated monthly invoicing</li>
+            <li>— Priority allocation on 24 hours' notice</li>
+            <li>— Multiple named drivers per agreement</li>
+          </ul>
+          <div><a class="pill pill--on-dark" href="corporate.html">Corporate Enquiries</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== TESTIMONIALS -->
+  <section class="band band--paper">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">What customers say</p>
+        <h2 class="t-heading">Sample testimonials.</h2>
+        <p class="note">Placeholder content — replace each quote with a verified customer review before launch.</p>
+      </div>
+      <div class="quotes">
+        <blockquote class="stack stack--14 reveal">
+          <p>“Booked on Tuesday for a Thursday client visit. The car was delivered to the office, spotless, and the invoice matched the quote exactly.”</p>
+          <footer class="note">Sample testimonial — replace with verified customer review.</footer>
+        </blockquote>
+        <blockquote class="stack stack--14 reveal" data-delay="120">
+          <p>“We hire two or three times a month. Having driver details saved and one invoice at the end of the month removed a genuine admin headache.”</p>
+          <footer class="note">Sample testimonial — replace with verified customer review.</footer>
+        </blockquote>
+        <blockquote class="stack stack--14 reveal" data-delay="240">
+          <p>“Straightforward pricing and no pressure at pickup. The deposit was released the week after we returned the car, as described.”</p>
+          <footer class="note">Sample testimonial — replace with verified customer review.</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================= FAQ -- -->
+  <section class="band band--paper" id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Frequently asked questions</p>
+        <h2 class="t-heading">Before you book.</h2>
+      </div>
+
+      <div class="faq">
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false">What is the minimum driver age?<i>+</i></button>
+          <div class="faq__a"><div><p class="t-body-sm muted">25 for the full fleet. Drivers aged 21 to 24 can hire selected sedans with a young driver surcharge and a higher insurance excess.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false">What licence do I need?<i>+</i></button>
+          <div class="faq__a"><div><p class="t-body-sm muted">A full, unrestricted Australian licence held for at least two years. Overseas licences are accepted with an English translation or International Driving Permit.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false">How much is the security deposit?<i>+</i></button>
+          <div class="faq__a"><div><p class="t-body-sm muted">From $2,000 depending on the vehicle, pre-authorised on the primary driver's credit card at handover. It is released within five to seven business days after return.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false">How many kilometres are included?<i>+</i></button>
+          <div class="faq__a"><div><p class="t-body-sm muted">200 km per day, pooled across the hire, so a three-day booking includes 600 km used however you like. Additional kilometres are charged at $0.85.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false">What insurance is included?<i>+</i></button>
+          <div class="faq__a"><div><p class="t-body-sm muted">Comprehensive cover is included with a standard excess of $3,500. You can reduce the excess to $1,000 for $45 per day at the time of booking.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false">Can I add another driver?<i>+</i></button>
+          <div class="faq__a"><div><p class="t-body-sm muted">Yes, for $25 per day. Additional drivers must meet the same age and licence requirements and be present with their licence at handover.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false">What is the cancellation policy?<i>+</i></button>
+          <div class="faq__a"><div><p class="t-body-sm muted">Free cancellation up to 48 hours before pickup. Inside 48 hours, one day's hire is retained and the balance refunded.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false">What is the fuel policy?<i>+</i></button>
+          <div class="faq__a"><div><p class="t-body-sm muted">Full to full. Return the car with the same fuel level it left with, or we refuel at cost plus a service fee.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false">Where do I collect and return the car?<i>+</i></button>
+          <div class="faq__a"><div><p class="t-body-sm muted">From our Sydney CBD location by appointment. Delivery and collection at Sydney Airport, hotels and metropolitan addresses is available from $80 each way.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false">Can I pay online?<i>+</i></button>
+          <div class="faq__a"><div><p class="t-body-sm muted">In the completed website, the hire is paid at the time of booking and the deposit is pre-authorised separately at handover. No payment is processed in this prototype.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== FINAL CTA -- -->
+  <section class="band band--obsidian">
+    <div class="container stack stack--40">
+      <h2 class="t-heading-lg reveal">Ready when<br>you are.</h2>
+      <div class="hero__actions reveal">
+        <a class="pill pill--on-dark" href="fleet.html">View Our Fleet</a>
+        <a class="pill pill--on-dark" href="booking.html">Start a Booking</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__col">
+        <h3>Live Lavish</h3>
+        <p>Premium self-drive vehicle hire.<br>Sydney, New South Wales.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Browse</h3>
+        <a href="fleet.html">Fleet</a>
+        <a href="vehicle.html">Vehicle detail</a>
+        <a href="booking.html">Book now</a>
+        <a href="corporate.html">Corporate hire</a>
+      </div>
+      <div class="footer__col">
+        <h3>Company</h3>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+      <div class="footer__col">
+        <h3>Contact</h3>
+        <p>[Phone placeholder]</p>
+        <p>[Email placeholder]</p>
+        <p>Mon–Fri 8:00–18:00<br>Sat 9:00–15:00</p>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p class="note">© <span data-year>2026</span> Live Lavish. Prototype — not a live booking service.</p>
+      <p class="note">Sample content · Simulated availability · Pricing subject to confirmation · No payments processed</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
