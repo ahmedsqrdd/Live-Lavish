@@ -63,43 +63,37 @@
   <!-- ================================================== BOOKING FORM -- -->
   <section class="band band--paper band--tight">
     <div class="container">
-      <div class="reveal" style="max-width:760px">
-        <form class="stack stack--28" data-mock-form="#booking-success" novalidate>
+      <div class="reveal booking-layout">
+        <form class="stack stack--28" id="booking-form" data-booking-form novalidate>
+
+          <!-- Populated by js/validate.js on a failed submit, then focused. -->
+          <div class="errors" data-error-summary tabindex="-1" hidden>
+            <p class="errors__title">Check these before sending:</p>
+            <ul data-error-summary-list></ul>
+          </div>
 
           <div class="stack stack--14" style="width:100%">
             <p class="eyebrow">1 · Vehicle &amp; dates</p>
             <div class="form-grid">
               <div class="field field--wide">
                 <label for="b-vehicle">Vehicle</label>
-                <select id="b-vehicle" name="vehicle">
-                  <option value="">Select a vehicle</option>
-                  <option>Mercedes-Benz C-Class — $289/day</option>
-                  <option>BMW 5 Series — $349/day</option>
-                  <option>Range Rover Sport — $549/day</option>
-                  <option>Porsche Macan — $479/day</option>
-                  <option>Audi Q8 — $459/day</option>
-                  <option>Mercedes-Benz GLE — $429/day</option>
-                </select>
+                <!-- Options generated from js/data.js by js/page-booking.js. -->
+                <select id="b-vehicle" name="vehicle" required></select>
               </div>
               <div class="field">
                 <label for="b-pickup">Pickup date</label>
-                <input type="date" id="b-pickup" name="pickup">
+                <input type="date" id="b-pickup" name="pickup" required>
               </div>
               <div class="field">
                 <label for="b-return">Return date</label>
-                <input type="date" id="b-return" name="return">
+                <input type="date" id="b-return" name="return" required>
               </div>
             </div>
           </div>
 
           <div class="stack stack--14" style="width:100%">
             <p class="eyebrow">2 · Optional extras</p>
-            <div class="extras">
-              <label class="extra"><input type="checkbox"><span>Additional driver</span><span class="muted">$25 / day</span></label>
-              <label class="extra"><input type="checkbox"><span>Airport delivery</span><span class="muted">$80</span></label>
-              <label class="extra"><input type="checkbox"><span>Child seat</span><span class="muted">$15 / day</span></label>
-              <label class="extra"><input type="checkbox"><span>Reduced insurance excess</span><span class="muted">$45 / day</span></label>
-            </div>
+            <div class="extras" data-extras-list></div>
           </div>
 
           <div class="stack stack--14" style="width:100%">
@@ -115,15 +109,11 @@
               </div>
               <div class="field">
                 <label for="b-phone">Phone</label>
-                <input type="tel" id="b-phone" name="phone" autocomplete="tel">
+                <input type="tel" id="b-phone" name="phone" autocomplete="tel" required>
               </div>
               <div class="field">
                 <label for="b-pickup-point">Pickup point</label>
-                <select id="b-pickup-point" name="pickup-point">
-                  <option>Sydney CBD (by appointment)</option>
-                  <option>Sydney Airport (+$80)</option>
-                  <option>Hotel / address (+$80)</option>
-                </select>
+                <select id="b-pickup-point" name="pickupPoint" required></select>
               </div>
               <div class="field field--wide">
                 <label for="b-notes">Notes</label>
@@ -133,18 +123,32 @@
           </div>
 
           <button class="pill pill--block" type="submit">Request booking</button>
-          <p class="note">This prototype does not process payments or reserve a vehicle. Submitting shows a sample confirmation only. A deposit is pre-authorised at handover in the completed site.</p>
+          <p class="note">Nothing is charged here and no card details are collected. Your request is saved on this device and, in the live site, sent to the team who confirm availability and hold the vehicle for 24 hours.</p>
         </form>
 
-        <div class="success" id="booking-success" hidden>
-          <p class="eyebrow">Request received</p>
-          <h2 class="t-subheading">We'll confirm shortly.</h2>
-          <p class="t-body-sm muted">In the completed site your request would reach the team, who'd confirm availability and hold the vehicle for 24 hours. This is a prototype, so nothing was actually reserved.</p>
-          <div class="hero__actions">
-            <a class="pill" href="fleet.html">Back to the fleet</a>
-            <a class="pill" href="vehicle.html#availability">See a live price estimate</a>
+        <!-- Live quote. Uses the same LL.pricing.quote as the vehicle page,
+             so the two can never show different numbers. -->
+        <aside class="booking-card" data-quote-panel aria-label="Price estimate">
+          <div class="stack stack--8">
+            <p class="t-label muted">Estimate</p>
+            <h2 class="t-subheading" data-quote-vehicle>No vehicle selected</h2>
           </div>
-        </div>
+
+          <hr class="hairline">
+
+          <div class="summary">
+            <div class="summary__line"><span class="muted">Dates</span><span data-quote-dates>—</span></div>
+            <div class="summary__line"><span class="muted">Duration</span><span data-quote-days>—</span></div>
+            <div class="summary__line"><span class="muted">Vehicle hire</span><span data-quote-hire>—</span></div>
+            <div class="summary__line" data-quote-tier-line hidden><span class="muted">Long-hire rate</span><span data-quote-tier>—</span></div>
+            <div class="summary__line"><span class="muted">Optional extras</span><span data-quote-extras>—</span></div>
+            <div class="summary__line" data-quote-pickup-line hidden><span class="muted">Delivery</span><span data-quote-pickup>—</span></div>
+            <div class="summary__line summary__line--total"><span>Estimated total</span><span data-quote-total>—</span></div>
+            <div class="summary__line"><span class="muted">Refundable deposit</span><span data-quote-deposit>—</span></div>
+          </div>
+
+          <p class="note" data-quote-note>Choose a vehicle and dates to see the estimate.</p>
+        </aside>
       </div>
     </div>
   </section>
@@ -196,9 +200,9 @@
       </div>
       <div class="footer__col">
         <h3>Contact</h3>
-        <p>[Phone placeholder]</p>
-        <p>[Email placeholder]</p>
-        <p>Mon–Fri 8:00–18:00<br>Sat 9:00–15:00</p>
+        <p><a data-site-phone href="#"></a></p>
+        <p><a data-site-email href="#"></a></p>
+        <p data-site="hoursShort"></p>
       </div>
     </div>
     <div class="footer__legal">
@@ -214,6 +218,8 @@
 <script src="js/pricing.js"></script>
 <script src="js/store.js"></script>
 <script src="js/render.js"></script>
-<script src="js/script.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/validate.js"></script>
+<script src="js/page-booking.js"></script>
 </body>
 </html>

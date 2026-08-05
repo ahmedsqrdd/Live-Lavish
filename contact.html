@@ -67,7 +67,14 @@
 
         <!-- form -->
         <div class="reveal">
-          <form class="stack stack--28" data-mock-form="#contact-success" novalidate>
+          <form class="stack stack--28" id="contact-form" data-contact-form novalidate>
+
+            <!-- Populated by js/validate.js on a failed submit, then focused. -->
+            <div class="errors" data-error-summary tabindex="-1" hidden>
+              <p class="errors__title">Check these before sending:</p>
+              <ul data-error-summary-list></ul>
+            </div>
+
             <div class="form-grid">
               <div class="field">
                 <label for="c-name">Full name</label>
@@ -83,54 +90,47 @@
               </div>
               <div class="field">
                 <label for="c-vehicle">Vehicle of interest</label>
-                <select id="c-vehicle" name="vehicle">
-                  <option value="">No preference</option>
-                  <option>Mercedes-Benz C-Class</option>
-                  <option>BMW 5 Series</option>
-                  <option>Range Rover Sport</option>
-                  <option>Porsche Macan</option>
-                  <option>Audi Q8</option>
-                  <option>Mercedes-Benz GLE</option>
-                </select>
+                <!-- Options generated from js/data.js by js/page-contact.js. -->
+                <select id="c-vehicle" name="vehicle"></select>
               </div>
               <div class="field field--wide">
                 <label for="c-msg">What do you need?</label>
-                <textarea id="c-msg" name="message" placeholder="Dates, pickup point, and what the car is for."></textarea>
+                <textarea id="c-msg" name="message" placeholder="Dates, pickup point, and what the car is for." required></textarea>
               </div>
             </div>
             <button class="pill" type="submit">Send enquiry</button>
-            <p class="note">This prototype does not send email or store data. Submitting shows a sample confirmation only.</p>
+            <p class="note">Your enquiry is saved on this device so you can refer back to it. In the live site it also reaches the team by email.</p>
           </form>
 
           <div class="success" id="contact-success" hidden>
             <p class="eyebrow">Thank you</p>
             <h2 class="t-subheading">Enquiry received.</h2>
-            <p class="t-body-sm muted">In the completed site this would reach the team and you'd get a confirmation by email. For now it's a prototype, so nothing was actually sent.</p>
+            <p class="t-body-sm muted" data-contact-success-note></p>
             <div><a class="pill" href="fleet.html">Browse the fleet</a></div>
           </div>
         </div>
 
-        <!-- details -->
+        <!-- details — values come from LL_DATA.site via js/page-contact.js -->
         <aside class="stack stack--40 reveal" data-delay="120">
           <div class="stack stack--8">
             <p class="eyebrow">Studio</p>
-            <p class="t-body-sm muted">Sydney CBD, by appointment<br>New South Wales, Australia</p>
+            <p class="t-body-sm muted" data-site="address"></p>
           </div>
           <div class="stack stack--8">
             <p class="eyebrow">Phone</p>
-            <p class="t-body-sm muted">[Phone placeholder]</p>
+            <p class="t-body-sm muted"><a data-site-phone href="#"></a></p>
           </div>
           <div class="stack stack--8">
             <p class="eyebrow">Email</p>
-            <p class="t-body-sm muted">[Email placeholder]</p>
+            <p class="t-body-sm muted"><a data-site-email href="#"></a></p>
           </div>
           <div class="stack stack--8">
             <p class="eyebrow">Hours</p>
-            <p class="t-body-sm muted">Mon–Fri 8:00–18:00<br>Sat 9:00–15:00<br>Sun by arrangement</p>
+            <p class="t-body-sm muted" data-site="hours"></p>
           </div>
           <div class="stack stack--8">
             <p class="eyebrow">Delivery</p>
-            <p class="t-body-sm muted">Sydney Airport, hotels and metropolitan addresses from $80 each way.</p>
+            <p class="t-body-sm muted" data-site="delivery"></p>
           </div>
         </aside>
 
@@ -173,9 +173,9 @@
       </div>
       <div class="footer__col">
         <h3>Contact</h3>
-        <p>[Phone placeholder]</p>
-        <p>[Email placeholder]</p>
-        <p>Mon–Fri 8:00–18:00<br>Sat 9:00–15:00</p>
+        <p><a data-site-phone href="#"></a></p>
+        <p><a data-site-email href="#"></a></p>
+        <p data-site="hoursShort"></p>
       </div>
     </div>
     <div class="footer__legal">
@@ -191,6 +191,8 @@
 <script src="js/pricing.js"></script>
 <script src="js/store.js"></script>
 <script src="js/render.js"></script>
-<script src="js/script.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/validate.js"></script>
+<script src="js/page-contact.js"></script>
 </body>
 </html>

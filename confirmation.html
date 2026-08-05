@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking request — Live Lavish</title>
+<meta name="description" content="Your Live Lavish booking request: reference, vehicle, dates and estimated total.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Raleway:wght@400&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a class="nav__logo" href="index.html">Live Lavish</a>
+    <nav class="nav__menu" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="fleet.html">Fleet</a>
+      <a href="corporate.html">Corporate Hire</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="pill pill--sm" href="booking.html">Book Now</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
+        <span></span>
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu-panel" id="menu-panel">
+  <div class="container stack">
+    <a href="index.html">Home</a>
+    <a href="fleet.html">Fleet</a>
+    <a href="vehicle.html">Vehicle detail</a>
+    <a href="corporate.html">Corporate Hire</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="booking.html">Book Now</a>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ============================================================
+       Renders the booking saved under ?ref=. Everything here comes
+       from js/store.js via js/page-confirmation.js.
+       ============================================================ -->
+
+  <!-- ------------------------------------------ REFERENCE NOT FOUND -- -->
+  <section class="hero hero--flat" data-confirm-missing hidden>
+    <div class="container hero__inner">
+      <div class="stack stack--28">
+        <p class="crumbs"><a href="index.html">Home</a> · <span>Booking</span></p>
+        <h1 class="t-heading">We can't find that reference.</h1>
+        <p class="t-body muted" data-confirm-missing-reason>Booking requests are saved in this browser. If you used a different device or browser, or cleared your history, the record won't be here.</p>
+        <div class="hero__actions">
+          <a class="pill pill--on-light" href="contact.html">Contact us with your reference</a>
+          <a class="pill pill--on-light" href="fleet.html">Browse the fleet</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div data-confirm-body hidden>
+
+    <section class="hero hero--flat">
+      <div class="container hero__inner">
+        <div class="stack stack--28">
+          <p class="crumbs"><a href="index.html">Home</a> · <a href="fleet.html">Fleet</a> · <span>Booking request</span></p>
+          <p class="eyebrow">Request received</p>
+          <h1 class="t-heading">Thank you.<br>We'll confirm shortly.</h1>
+          <div class="specs specs--4">
+            <div><span class="spec__k">Reference</span><span class="spec__v" data-c="ref"></span></div>
+            <div><span class="spec__k">Vehicle</span><span class="spec__v" data-c="vehicleName"></span></div>
+            <div><span class="spec__k">Dates</span><span class="spec__v" data-c="dates"></span></div>
+            <div><span class="spec__k">Status</span><span class="spec__v" data-c="statusLabel"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--paper band--tight">
+      <div class="container split">
+
+        <div class="stack stack--48">
+
+          <div class="stack stack--28">
+            <p class="eyebrow">What happens next</p>
+            <ul class="lines">
+              <li>
+                <h3 class="t-body">We check the vehicle</h3>
+                <p class="t-body-sm muted">Our team confirms the car is free for your dates and holds it for 24 hours from the time we reply.</p>
+              </li>
+              <li>
+                <h3 class="t-body">You confirm</h3>
+                <p class="t-body-sm muted">We send the hire agreement, the driver checklist and the exact pickup arrangements. Nothing is charged until you confirm.</p>
+              </li>
+              <li>
+                <h3 class="t-body">Handover</h3>
+                <p class="t-body-sm muted">The security deposit is pre-authorised on the primary driver's card at handover and released five to seven business days after return.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="stack stack--28">
+            <p class="eyebrow">Your details</p>
+            <div class="specs">
+              <div><span class="spec__k">Name</span><span class="spec__v" data-c="customerName"></span></div>
+              <div><span class="spec__k">Email</span><span class="spec__v" data-c="customerEmail"></span></div>
+              <div><span class="spec__k">Phone</span><span class="spec__v" data-c="customerPhone"></span></div>
+              <div><span class="spec__k">Pickup point</span><span class="spec__v" data-c="pickupLabel"></span></div>
+            </div>
+            <div class="stack stack--8" data-notes-block hidden>
+              <span class="spec__k">Notes</span>
+              <p class="t-body-sm muted" data-c="customerNotes"></p>
+            </div>
+          </div>
+
+        </div>
+
+        <aside class="booking-card" aria-label="Booking summary">
+          <div class="stack stack--8">
+            <p class="t-label muted">Reference</p>
+            <div class="price">
+              <span class="price__amount" data-c="ref"></span>
+            </div>
+          </div>
+
+          <hr class="hairline">
+
+          <div class="summary">
+            <div class="summary__line"><span class="muted">Vehicle</span><span data-c="vehicleName"></span></div>
+            <div class="summary__line"><span class="muted">Dates</span><span data-c="dates"></span></div>
+            <div class="summary__line"><span class="muted">Duration</span><span data-c="days"></span></div>
+            <div class="summary__line"><span class="muted">Vehicle hire</span><span data-c="hire"></span></div>
+            <div class="summary__line" data-tier-line hidden><span class="muted">Long-hire rate</span><span data-c="tier"></span></div>
+          </div>
+
+          <div class="stack stack--8" data-extras-block hidden>
+            <p class="t-label muted">Extras</p>
+            <div class="summary" data-extras-lines></div>
+          </div>
+
+          <div class="summary">
+            <div class="summary__line" data-pickup-line hidden><span class="muted">Delivery</span><span data-c="pickupSurcharge"></span></div>
+            <div class="summary__line summary__line--total"><span>Estimated total</span><span data-c="total"></span></div>
+            <div class="summary__line"><span class="muted">Refundable deposit</span><span data-c="deposit"></span></div>
+          </div>
+
+          <hr class="hairline">
+
+          <a class="pill pill--on-light pill--block" href="fleet.html">Browse the fleet</a>
+          <p class="note" data-storage-note></p>
+        </aside>
+
+      </div>
+    </section>
+
+  </div><!-- /data-confirm-body -->
+
+  <section class="band band--obsidian">
+    <div class="container stack stack--40">
+      <h2 class="t-heading-lg reveal">Questions about<br>your booking?</h2>
+      <p class="t-body muted reveal" style="max-width:52ch">Quote your reference and we'll pick up where you left off.</p>
+      <div class="hero__actions reveal">
+        <a class="pill pill--on-dark" href="contact.html">Contact the team</a>
+        <a class="pill pill--on-dark" href="contact.html" data-site-phone>Call us</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__col">
+        <h3>Live Lavish</h3>
+        <p>Premium self-drive vehicle hire.<br>Sydney, New South Wales.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Browse</h3>
+        <a href="fleet.html">Fleet</a>
+        <a href="vehicle.html">Vehicle detail</a>
+        <a href="booking.html">Book now</a>
+        <a href="corporate.html">Corporate hire</a>
+      </div>
+      <div class="footer__col">
+        <h3>Company</h3>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+      <div class="footer__col">
+        <h3>Contact</h3>
+        <p><a data-site-phone href="#"></a></p>
+        <p><a data-site-email href="#"></a></p>
+        <p data-site="hoursShort"></p>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p class="note">© <span data-year>2026</span> Live Lavish. Prototype — not a live booking service.</p>
+      <p class="note">Sample content · Simulated availability · Pricing subject to confirmation · No payments processed</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/util.js"></script>
+<script src="js/fleet.js"></script>
+<script src="js/pricing.js"></script>
+<script src="js/store.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/page-confirmation.js"></script>
+</body>
+</html>

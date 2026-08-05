@@ -86,200 +86,64 @@
           </div>
         </div>
 
+        <!-- Chip groups are generated from js/data.js so they can never
+             list a brand, category or seat count the fleet doesn't have. -->
         <div class="filter-group">
-          <span class="t-label muted">Brand</span>
-          <div class="chips">
-            <button class="chip" type="button" data-group="brand" data-value="mercedes" aria-pressed="false">Mercedes-Benz</button>
-            <button class="chip" type="button" data-group="brand" data-value="bmw" aria-pressed="false">BMW</button>
-            <button class="chip" type="button" data-group="brand" data-value="landrover" aria-pressed="false">Land Rover</button>
-            <button class="chip" type="button" data-group="brand" data-value="porsche" aria-pressed="false">Porsche</button>
-            <button class="chip" type="button" data-group="brand" data-value="audi" aria-pressed="false">Audi</button>
-          </div>
+          <span class="t-label muted" id="f-brand-label">Brand</span>
+          <div class="chips" data-chip-group="brand" role="group" aria-labelledby="f-brand-label"></div>
         </div>
 
         <div class="filter-group">
-          <span class="t-label muted">Category</span>
-          <div class="chips">
-            <button class="chip" type="button" data-group="category" data-value="sedan" aria-pressed="false">Executive sedan</button>
-            <button class="chip" type="button" data-group="category" data-value="suv" aria-pressed="false">Luxury SUV</button>
-            <button class="chip" type="button" data-group="category" data-value="performance" aria-pressed="false">Performance</button>
-          </div>
+          <span class="t-label muted" id="f-category-label">Category</span>
+          <div class="chips" data-chip-group="category" role="group" aria-labelledby="f-category-label"></div>
         </div>
 
         <div class="filter-group">
-          <span class="t-label muted">Seats</span>
-          <div class="chips">
-            <button class="chip" type="button" data-group="seats" data-value="5" aria-pressed="false">5 seats</button>
-            <button class="chip" type="button" data-group="seats" data-value="7" aria-pressed="false">7 seats</button>
-          </div>
+          <span class="t-label muted" id="f-seats-label">Seats</span>
+          <div class="chips" data-chip-group="seats" role="group" aria-labelledby="f-seats-label"></div>
         </div>
 
         <div class="hero__actions" style="align-items:center">
           <button class="pill pill--on-light pill--sm" type="button" data-filter-reset>Clear filters</button>
-          <span class="t-label muted" data-fleet-count>6 vehicles</span>
+          <span class="t-label muted" data-fleet-count aria-live="polite">6 vehicles</span>
         </div>
 
-        <p class="note">Filtering is demonstrated locally. In the completed site, availability labels update against the selected dates.</p>
+        <p class="note" data-fleet-note>Set both dates to filter by real availability. Each vehicle has its own booked-out days.</p>
       </div>
 
       <!-- ----------------------------------------------------- LISTINGS -->
-      <div class="rows" style="margin-top:64px">
-
-        <article class="vehicle-row reveal" data-vehicle data-brand="mercedes" data-category="sedan" data-price="289" data-seats="5">
-          <a href="vehicle.html" aria-label="View the Mercedes-Benz C-Class">
+      <!-- Rendered from js/data.js by js/page-fleet.js. -->
+      <template id="tpl-vehicle-row">
+        <article class="vehicle-row reveal" data-vehicle>
+          <a data-attr="href:href,aria-label:viewLabel">
             <div class="media" style="--ratio: 21 / 9">
-              <img class="media__img" src="images/fleet/mercedes-c-class-01.jpg" alt="Mercedes-Benz C-Class" loading="lazy">
-              <span class="media__slot"><b>images/fleet/mercedes-c-class-01.jpg</b>2400 × 1029 · wide crop, vehicle centred</span>
+              <img class="media__img" loading="lazy" data-attr="src:image.src,alt:image.alt">
+              <span class="media__slot"><b data-field="image.src"></b><span data-field="image.slot"></span></span>
             </div>
           </a>
           <div class="vehicle-row__meta">
             <div class="stack stack--8">
-              <p class="t-label muted">Executive sedan</p>
-              <h2 class="t-subheading">Mercedes-Benz C-Class</h2>
-              <span class="status">Available</span>
+              <p class="t-label muted" data-field="categoryLabel"></p>
+              <h2 class="t-subheading" data-field="name"></h2>
+              <span data-attr="class:statusClass" data-field="statusLabel"></span>
             </div>
             <div class="specs specs--4">
-              <div><span class="spec__k">Daily rate</span><span class="spec__v">$289</span></div>
-              <div><span class="spec__k">Seats</span><span class="spec__v">5</span></div>
-              <div><span class="spec__k">Transmission</span><span class="spec__v">Automatic</span></div>
-              <div><span class="spec__k">Included</span><span class="spec__v">200 km / day</span></div>
+              <div><span class="spec__k">Daily rate</span><span class="spec__v" data-field="rate"></span></div>
+              <div><span class="spec__k">Seats</span><span class="spec__v" data-field="seats"></span></div>
+              <div><span class="spec__k">Transmission</span><span class="spec__v" data-field="transmission"></span></div>
+              <div><span class="spec__k">Included</span><span class="spec__v" data-field="included"></span></div>
             </div>
             <div class="vehicle-row__actions">
-              <a class="pill pill--on-light pill--sm" href="vehicle.html">View Vehicle</a>
-              <a class="pill pill--on-light pill--sm" href="vehicle.html#availability">Check Availability</a>
+              <a class="pill pill--on-light pill--sm" data-attr="href:href">View Vehicle</a>
+              <a class="pill pill--on-light pill--sm" data-attr="href:secondaryHref" data-field="secondaryLabel"></a>
             </div>
           </div>
         </article>
+      </template>
 
-        <article class="vehicle-row reveal" data-vehicle data-brand="bmw" data-category="sedan" data-price="349" data-seats="5">
-          <a href="vehicle.html" aria-label="View the BMW 5 Series">
-            <div class="media" style="--ratio: 21 / 9">
-              <img class="media__img" src="images/fleet/bmw-5-series-01.jpg" alt="BMW 5 Series" loading="lazy">
-              <span class="media__slot"><b>images/fleet/bmw-5-series-01.jpg</b>2400 × 1029 · wide crop, vehicle centred</span>
-            </div>
-          </a>
-          <div class="vehicle-row__meta">
-            <div class="stack stack--8">
-              <p class="t-label muted">Executive sedan</p>
-              <h2 class="t-subheading">BMW 5 Series</h2>
-              <span class="status">Available</span>
-            </div>
-            <div class="specs specs--4">
-              <div><span class="spec__k">Daily rate</span><span class="spec__v">$349</span></div>
-              <div><span class="spec__k">Seats</span><span class="spec__v">5</span></div>
-              <div><span class="spec__k">Transmission</span><span class="spec__v">Automatic</span></div>
-              <div><span class="spec__k">Included</span><span class="spec__v">200 km / day</span></div>
-            </div>
-            <div class="vehicle-row__actions">
-              <a class="pill pill--on-light pill--sm" href="vehicle.html">View Vehicle</a>
-              <a class="pill pill--on-light pill--sm" href="vehicle.html#availability">Check Availability</a>
-            </div>
-          </div>
-        </article>
+      <div class="rows" style="margin-top:64px" data-fleet-list></div>
 
-        <article class="vehicle-row reveal" data-vehicle data-brand="landrover" data-category="suv" data-price="549" data-seats="5">
-          <a href="vehicle.html" aria-label="View the Range Rover Sport">
-            <div class="media" style="--ratio: 21 / 9">
-              <img class="media__img" src="images/fleet/range-rover-sport-01.jpg" alt="Range Rover Sport" loading="lazy">
-              <span class="media__slot"><b>images/fleet/range-rover-sport-01.jpg</b>2400 × 1029 · wide crop, vehicle centred</span>
-            </div>
-          </a>
-          <div class="vehicle-row__meta">
-            <div class="stack stack--8">
-              <p class="t-label muted">Luxury SUV</p>
-              <h2 class="t-subheading">Range Rover Sport</h2>
-              <span class="status status--limited">Limited availability</span>
-            </div>
-            <div class="specs specs--4">
-              <div><span class="spec__k">Daily rate</span><span class="spec__v">$549</span></div>
-              <div><span class="spec__k">Seats</span><span class="spec__v">5</span></div>
-              <div><span class="spec__k">Transmission</span><span class="spec__v">Automatic</span></div>
-              <div><span class="spec__k">Included</span><span class="spec__v">200 km / day</span></div>
-            </div>
-            <div class="vehicle-row__actions">
-              <a class="pill pill--on-light pill--sm" href="vehicle.html">View Vehicle</a>
-              <a class="pill pill--on-light pill--sm" href="vehicle.html#availability">Check Availability</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="vehicle-row reveal" data-vehicle data-brand="porsche" data-category="performance" data-price="479" data-seats="5">
-          <a href="vehicle.html" aria-label="View the Porsche Macan">
-            <div class="media" style="--ratio: 21 / 9">
-              <img class="media__img" src="images/fleet/porsche-macan-01.jpg" alt="Porsche Macan" loading="lazy">
-              <span class="media__slot"><b>images/fleet/porsche-macan-01.jpg</b>2400 × 1029 · wide crop, vehicle centred</span>
-            </div>
-          </a>
-          <div class="vehicle-row__meta">
-            <div class="stack stack--8">
-              <p class="t-label muted">Performance SUV</p>
-              <h2 class="t-subheading">Porsche Macan</h2>
-              <span class="status">Available</span>
-            </div>
-            <div class="specs specs--4">
-              <div><span class="spec__k">Daily rate</span><span class="spec__v">$479</span></div>
-              <div><span class="spec__k">Seats</span><span class="spec__v">5</span></div>
-              <div><span class="spec__k">Transmission</span><span class="spec__v">Automatic</span></div>
-              <div><span class="spec__k">Included</span><span class="spec__v">200 km / day</span></div>
-            </div>
-            <div class="vehicle-row__actions">
-              <a class="pill pill--on-light pill--sm" href="vehicle.html">View Vehicle</a>
-              <a class="pill pill--on-light pill--sm" href="vehicle.html#availability">Check Availability</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="vehicle-row reveal" data-vehicle data-brand="audi" data-category="suv" data-price="459" data-seats="5">
-          <a href="vehicle.html" aria-label="View the Audi Q8">
-            <div class="media" style="--ratio: 21 / 9">
-              <img class="media__img" src="images/fleet/audi-q8-01.jpg" alt="Audi Q8" loading="lazy">
-              <span class="media__slot"><b>images/fleet/audi-q8-01.jpg</b>2400 × 1029 · wide crop, vehicle centred</span>
-            </div>
-          </a>
-          <div class="vehicle-row__meta">
-            <div class="stack stack--8">
-              <p class="t-label muted">Luxury SUV</p>
-              <h2 class="t-subheading">Audi Q8</h2>
-              <span class="status status--out">Unavailable for selected dates</span>
-            </div>
-            <div class="specs specs--4">
-              <div><span class="spec__k">Daily rate</span><span class="spec__v">$459</span></div>
-              <div><span class="spec__k">Seats</span><span class="spec__v">5</span></div>
-              <div><span class="spec__k">Transmission</span><span class="spec__v">Automatic</span></div>
-              <div><span class="spec__k">Included</span><span class="spec__v">200 km / day</span></div>
-            </div>
-            <div class="vehicle-row__actions">
-              <a class="pill pill--on-light pill--sm" href="vehicle.html">View Vehicle</a>
-              <a class="pill pill--on-light pill--sm" href="contact.html">Join Waitlist</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="vehicle-row reveal" data-vehicle data-brand="mercedes" data-category="suv" data-price="429" data-seats="7">
-          <a href="vehicle.html" aria-label="View the Mercedes-Benz GLE">
-            <div class="media" style="--ratio: 21 / 9">
-              <img class="media__img" src="images/fleet/mercedes-gle-01.jpg" alt="Mercedes-Benz GLE" loading="lazy">
-              <span class="media__slot"><b>images/fleet/mercedes-gle-01.jpg</b>2400 × 1029 · wide crop, vehicle centred</span>
-            </div>
-          </a>
-          <div class="vehicle-row__meta">
-            <div class="stack stack--8">
-              <p class="t-label muted">Luxury SUV</p>
-              <h2 class="t-subheading">Mercedes-Benz GLE</h2>
-              <span class="status">Available</span>
-            </div>
-            <div class="specs specs--4">
-              <div><span class="spec__k">Daily rate</span><span class="spec__v">$429</span></div>
-              <div><span class="spec__k">Seats</span><span class="spec__v">7</span></div>
-              <div><span class="spec__k">Transmission</span><span class="spec__v">Automatic</span></div>
-              <div><span class="spec__k">Included</span><span class="spec__v">200 km / day</span></div>
-            </div>
-            <div class="vehicle-row__actions">
-              <a class="pill pill--on-light pill--sm" href="vehicle.html">View Vehicle</a>
-              <a class="pill pill--on-light pill--sm" href="vehicle.html#availability">Check Availability</a>
-            </div>
-          </div>
-        </article>
+      <div class="rows">
 
         <div class="stack stack--14" data-fleet-empty hidden>
           <h2 class="t-subheading">No vehicles match those filters.</h2>
@@ -327,9 +191,9 @@
       </div>
       <div class="footer__col">
         <h3>Contact</h3>
-        <p>[Phone placeholder]</p>
-        <p>[Email placeholder]</p>
-        <p>Mon–Fri 8:00–18:00<br>Sat 9:00–15:00</p>
+        <p><a data-site-phone href="#"></a></p>
+        <p><a data-site-email href="#"></a></p>
+        <p data-site="hoursShort"></p>
       </div>
     </div>
     <div class="footer__legal">
@@ -345,6 +209,7 @@
 <script src="js/pricing.js"></script>
 <script src="js/store.js"></script>
 <script src="js/render.js"></script>
-<script src="js/script.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/page-fleet.js"></script>
 </body>
 </html>

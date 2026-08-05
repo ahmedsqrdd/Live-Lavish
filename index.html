@@ -75,27 +75,23 @@
   <!-- ==================================================== AVAILABILITY -- -->
   <section class="band band--paper band--tight" id="availability">
     <div class="container">
-      <form class="search-bar reveal" data-mock-search="fleet.html">
+      <form class="search-bar reveal" data-search-form>
         <div class="field">
           <label for="pickup-date">Pickup date</label>
-          <input type="date" id="pickup-date" name="pickup-date">
+          <input type="date" id="pickup-date" name="pickup">
         </div>
         <div class="field">
           <label for="return-date">Return date</label>
-          <input type="date" id="return-date" name="return-date">
+          <input type="date" id="return-date" name="return">
         </div>
         <div class="field">
           <label for="category">Vehicle category</label>
-          <select id="category" name="category">
-            <option value="">All vehicles</option>
-            <option value="sedan">Executive sedan</option>
-            <option value="suv">Luxury SUV</option>
-            <option value="performance">Performance</option>
-          </select>
+          <!-- Options generated from js/data.js by js/page-index.js. -->
+          <select id="category" name="category"></select>
         </div>
         <button class="pill pill--on-light" type="submit">Search availability</button>
       </form>
-      <p class="note" style="margin-top:28px">Availability in this prototype is simulated. The live site will check the real fleet calendar.</p>
+      <p class="note" style="margin-top:28px" data-search-note>Choose your dates to see only the vehicles free for the whole period.</p>
     </div>
   </section>
 
@@ -108,90 +104,38 @@
         <p class="t-body muted">Executive sedans and luxury SUVs, none older than three years, serviced on schedule and detailed before every hire.</p>
       </div>
 
-      <div class="rows">
-
+      <!-- Featured rows are rendered from js/data.js by js/page-index.js.
+           Alternating sides come from :nth-child in the page script. -->
+      <template id="tpl-featured-row">
         <article class="row reveal">
           <div class="row__media">
-            <a href="vehicle.html" aria-label="View the Range Rover Sport">
+            <a data-attr="href:href,aria-label:viewLabel">
               <div class="media" style="--ratio: 3 / 2">
-                <img class="media__img" src="images/fleet/range-rover-sport-01.jpg" alt="Range Rover Sport" loading="lazy">
-                <span class="media__slot"><b>images/fleet/range-rover-sport-01.jpg</b>2000 × 1333 · three-quarter front, plain background</span>
+                <img class="media__img" loading="lazy" data-attr="src:image.src,alt:image.alt">
+                <span class="media__slot"><b data-field="image.src"></b><span data-field="image.slot"></span></span>
               </div>
             </a>
           </div>
           <div class="row__body stack stack--28">
             <div class="stack stack--8">
-              <p class="t-label muted">Luxury SUV</p>
-              <h3 class="t-subheading">Range Rover Sport</h3>
+              <p class="t-label muted" data-field="categoryLabel"></p>
+              <h3 class="t-subheading" data-field="name"></h3>
             </div>
-            <p class="t-body-sm muted">The default choice for client collection and weekend trips. Air suspension, quiet cabin, generous boot space for four with luggage.</p>
+            <p class="t-body-sm muted" data-field="blurb"></p>
             <div class="price">
-              <span class="price__amount">$549</span>
-              <span class="price__unit">per day · sample rate</span>
+              <span class="price__amount" data-field="rate"></span>
+              <span class="price__unit">per day</span>
             </div>
             <div class="specs">
-              <div><span class="spec__k">Transmission</span><span class="spec__v">Automatic</span></div>
-              <div><span class="spec__k">Seats</span><span class="spec__v">5</span></div>
+              <div><span class="spec__k">Transmission</span><span class="spec__v" data-field="transmission"></span></div>
+              <div><span class="spec__k">Seats</span><span class="spec__v" data-field="seats"></span></div>
             </div>
-            <a class="pill pill--on-light" href="vehicle.html">View Vehicle</a>
+            <a class="pill pill--on-light" data-attr="href:href">View Vehicle</a>
           </div>
         </article>
+      </template>
 
-        <article class="row row--flip reveal">
-          <div class="row__media">
-            <a href="vehicle.html" aria-label="View the Mercedes-Benz C-Class">
-              <div class="media" style="--ratio: 3 / 2">
-                <img class="media__img" src="images/fleet/mercedes-c-class-01.jpg" alt="Mercedes-Benz C-Class" loading="lazy">
-                <span class="media__slot"><b>images/fleet/mercedes-c-class-01.jpg</b>2000 × 1333 · three-quarter front, plain background</span>
-              </div>
-            </a>
-          </div>
-          <div class="row__body stack stack--28">
-            <div class="stack stack--8">
-              <p class="t-label muted">Executive sedan</p>
-              <h3 class="t-subheading">Mercedes-Benz C-Class</h3>
-            </div>
-            <p class="t-body-sm muted">The most requested car in the fleet. Right-sized for city meetings, easy to park, and priced for multi-day corporate hire.</p>
-            <div class="price">
-              <span class="price__amount">$289</span>
-              <span class="price__unit">per day · sample rate</span>
-            </div>
-            <div class="specs">
-              <div><span class="spec__k">Transmission</span><span class="spec__v">Automatic</span></div>
-              <div><span class="spec__k">Seats</span><span class="spec__v">5</span></div>
-            </div>
-            <a class="pill pill--on-light" href="vehicle.html">View Vehicle</a>
-          </div>
-        </article>
-
-        <article class="row reveal">
-          <div class="row__media">
-            <a href="vehicle.html" aria-label="View the Porsche Macan">
-              <div class="media" style="--ratio: 3 / 2">
-                <img class="media__img" src="images/fleet/porsche-macan-01.jpg" alt="Porsche Macan" loading="lazy">
-                <span class="media__slot"><b>images/fleet/porsche-macan-01.jpg</b>2000 × 1333 · three-quarter front, plain background</span>
-              </div>
-            </a>
-          </div>
-          <div class="row__body stack stack--28">
-            <div class="stack stack--8">
-              <p class="t-label muted">Performance SUV</p>
-              <h3 class="t-subheading">Porsche Macan</h3>
-            </div>
-            <p class="t-body-sm muted">Compact enough for the city, quick enough for the drive out of it. Popular for weekend hires and events.</p>
-            <div class="price">
-              <span class="price__amount">$479</span>
-              <span class="price__unit">per day · sample rate</span>
-            </div>
-            <div class="specs">
-              <div><span class="spec__k">Transmission</span><span class="spec__v">Automatic</span></div>
-              <div><span class="spec__k">Seats</span><span class="spec__v">5</span></div>
-            </div>
-            <a class="pill pill--on-light" href="vehicle.html">View Vehicle</a>
-          </div>
-        </article>
-
-      </div>
+      <div class="rows" data-featured-list></div>
 
       <div class="stack stack--28" style="margin-top:68px">
         <hr class="hairline">
@@ -405,9 +349,9 @@
       </div>
       <div class="footer__col">
         <h3>Contact</h3>
-        <p>[Phone placeholder]</p>
-        <p>[Email placeholder]</p>
-        <p>Mon–Fri 8:00–18:00<br>Sat 9:00–15:00</p>
+        <p><a data-site-phone href="#"></a></p>
+        <p><a data-site-email href="#"></a></p>
+        <p data-site="hoursShort"></p>
       </div>
     </div>
     <div class="footer__legal">
@@ -423,6 +367,7 @@
 <script src="js/pricing.js"></script>
 <script src="js/store.js"></script>
 <script src="js/render.js"></script>
-<script src="js/script.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/page-index.js"></script>
 </body>
 </html>

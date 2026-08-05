@@ -457,6 +457,31 @@ a:hover .media__img:not(.is-missing),
 .success { border: 1px solid var(--line); padding: 28px; display: flex; flex-direction: column; gap: 12px; }
 .success[hidden] { display: none; }
 
+/* booking form beside its live quote panel */
+.booking-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(36px, 5vw, 72px); align-items: start; }
+
+/* validation — error state carries a colour AND a border shift, never
+   colour alone, so it survives a monochrome context and colour blindness */
+.field__error {
+  margin: 0; font-size: .8rem; line-height: 1.4;
+  color: var(--color-obsidian); font-weight: 400;
+}
+.field__error[hidden] { display: none; }
+.field--invalid input,
+.field--invalid select,
+.field--invalid textarea { border-color: var(--fg); border-width: 2px; }
+
+.errors {
+  border: 1px solid var(--fg); padding: 20px 24px;
+  display: flex; flex-direction: column; gap: 10px; width: 100%;
+}
+.errors[hidden] { display: none; }
+.errors:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+.errors__title { margin: 0; font-size: .95rem; font-weight: 400; }
+.errors ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.errors li { font-size: .85rem; }
+.errors a { text-decoration: underline; text-underline-offset: 3px; }
+
 /* ------------------------------------------------ FOOTER -- */
 /* Quiet, recedes — felt-gray on white, 11px address stack. */
 .footer { background: var(--color-paper); color: var(--color-obsidian); padding-block: clamp(56px, 7vw, 96px); border-top: 1px solid var(--line); }
@@ -487,7 +512,7 @@ a:hover .media__img:not(.is-missing),
 @media (max-width: 1000px) {
   .nav__menu { display: none; }
   .nav__toggle { display: block; }
-  .row, .split, .steps, .quotes, .detail-grid, .footer__top, .contact-cols { grid-template-columns: 1fr; }
+  .row, .split, .steps, .quotes, .detail-grid, .footer__top, .contact-cols, .booking-layout { grid-template-columns: 1fr; }
   .row--flip .row__media { order: 0; }
   .split { gap: 40px; }
   .booking-card { position: static; }
