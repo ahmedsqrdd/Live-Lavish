@@ -214,3 +214,68 @@ test.describe("booking form", () => {
     await expect(page.locator("[data-quote-deposit]")).toHaveText("$1,500");
   });
 });
+
+test.describe("the form must not move under the pointer", () => {
+  /**
+   * Regression guard. Both the field message and the error summary used to
+   * collapse during live re-validation on blur. Fixing your last error and
+   * clicking Send moved the button up between mousedown and mouseup, so the
+   * click landed on nothing and the form silently did not submit.
+   */
+
+  test("fixing the last error and clicking send actually submits", async ({ page }) => {
+    await page.goto("/contact.html");
+
+    await page.locator("#c-name").fill("Alex Fraser");
+    await page.locator("#c-email").fill("alex@example.com");
+    await page.locator("#c-msg").fill("Looking for an SUV for four days in October.");
+    await page.locator("#c-phone").fill("not a phone number");
+
+    await page.getByRole("button", { name: "Send enquiry" }).click();
+    await expect(page.locator("#c-phone")).toHaveAttribute("aria-invalid", "true");
+
+    // Fix it and go straight for the button — no intermediate blur.
+    await page.locator("#c-phone").fill("+61 400 000 000");
+    await page.getByRole("button", { name: "Send enquiry" }).click();
+
+    await expect(page.locator("#contact-success")).toBeVisible();
+
+    // And the button must not have jumped while that happened.
+    await page.goto("/contact.html");
+    await page.locator("#c-name").fill("Alex Fraser");
+    await page.locator("#c-email").fill("alex@example.com");
+    await page.locator("#c-msg").fill("Looking for an SUV for four days in October.");
+    await page.locator("#c-phone").fill("not a phone number");
+    await page.getByRole("button", { name: "Send enquiry" }).click();
+
+    /* Measured against the document, not the viewport — focusing the error
+       summary scrolls the page, which would swamp the thing being measured. */
+    const buttonTop = () => page.evaluate(() => {
+      const b = [...document.querySelectorAll("button")].find((x) => x.textContent.includes("Send"));
+      return Math.round(b.getBoundingClientRect().top + window.scrollY);
+    });
+
+    const withError = await buttonTop();
+    await page.locator("#c-phone").fill("+61 400 000 000");
+    await page.locator("#c-phone").blur();
+    const afterFix = await buttonTop();
+
+    expect(Math.abs(afterFix - withError), "submit button moved when the error cleared").toBeLessThan(2);
+  });
+
+  test("the summary stays put until the next submit", async ({ page }) => {
+    await page.goto("/booking.html");
+
+    await page.getByRole("button", { name: "Request booking" }).click();
+    const summary = page.locator("[data-error-summary]");
+    await expect(summary).toBeVisible();
+
+    // Fixing fields live must not collapse the summary mid-interaction.
+    await page.locator("#b-name").fill("Alex Fraser");
+    await page.locator("#b-email").fill("alex@example.com");
+    await page.locator("#b-phone").fill("+61 400 000 000");
+    await page.locator("#b-phone").blur();
+
+    await expect(summary).toBeVisible();
+  });
+});

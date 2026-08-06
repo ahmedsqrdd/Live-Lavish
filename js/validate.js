@@ -207,7 +207,15 @@
       summary.hidden = false;
     };
 
-    var validateAll = function () {
+    /**
+     * The summary is a SUBMIT-TIME artifact and is only redrawn from the
+     * submit handler. Collapsing it during live re-validation would remove
+     * ~80px from the top of the form the moment someone fixed their last
+     * error — which, if they were on their way to the submit button, moves
+     * it out from under the pointer between mousedown and mouseup and eats
+     * the click. Field-level messages update live; the summary waits.
+     */
+    var validateAll = function (updateSummary) {
       var errors = [];
 
       fieldsFor().forEach(function (f) {
@@ -220,7 +228,7 @@
         }
       });
 
-      renderSummary(errors);
+      if (updateSummary) renderSummary(errors);
       return errors;
     };
 
@@ -237,7 +245,7 @@
         if (!submitted) return;
         // A change here can fix an error on a *different* field
         // (a new pickup date resolving "must be after pickup").
-        validateAll();
+        validateAll(false);
       });
     });
 
@@ -245,7 +253,7 @@
       e.preventDefault();
       submitted = true;
 
-      var errors = validateAll();
+      var errors = validateAll(true);
 
       if (errors.length) {
         if (summary) summary.focus();
@@ -267,7 +275,7 @@
     });
 
     return {
-      validate: validateAll,
+      validate: function () { return validateAll(true); },
       check: checkField,
       clear: function () {
         fieldsFor().forEach(function (f) { clearError(f.el); });
