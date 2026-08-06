@@ -43,6 +43,14 @@ within a minute or two.
 
 `.nojekyll` disables Jekyll processing, which the site doesn't need.
 
+To check the deployed site rather than localhost:
+
+```
+LIVE_CHECK=1 npx playwright test tests/live.spec.js
+```
+
+It is skipped by default so `npm test` stays offline and fast.
+
 ### The subpath trap
 
 Pages serves a project site under **`/Live-Lavish/`, not at the domain root**.
