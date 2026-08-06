@@ -26,10 +26,20 @@ module.exports = defineConfig({
     { name: "chromium", use: { ...devices["Desktop Chrome"] } }
   ],
 
-  webServer: {
-    command: `npx http-server . -p ${PORT} -c-1 --silent`,
-    url: BASE_URL,
-    reuseExistingServer: !process.env.CI,
-    timeout: 60_000
-  }
+  webServer: [
+    {
+      command: `npx http-server . -p ${PORT} -c-1 --silent`,
+      url: BASE_URL,
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000
+    },
+    {
+      // Mirrors GitHub Pages, which serves this repo under /Live-Lavish/
+      // rather than at a domain root. See scripts/serve-subpath.js.
+      command: "node scripts/serve-subpath.js",
+      url: "http://127.0.0.1:4199/Live-Lavish/index.html",
+      reuseExistingServer: !process.env.CI,
+      timeout: 30_000
+    }
+  ]
 });

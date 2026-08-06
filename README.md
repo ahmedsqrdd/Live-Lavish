@@ -20,7 +20,7 @@ persist properly. Everything else behaves identically either way.
 ## Tests
 
 ```
-npm test           # Playwright, 188 specs
+npm test           # Playwright, 196 specs
 npm run test:ui    # interactive runner
 npm run test:report
 ```
@@ -31,6 +31,31 @@ filtering, `?id=` vehicle routing, calendar and pricing maths, form validation,
 the full booking journey through to confirmation, and the design system's rules
 (no rounded corners, no shadows, no gradients, accent used only for
 interaction).
+
+## Deployment
+
+Published with GitHub Pages from `main`, root folder:
+
+**https://ahmedsqrdd.github.io/Live-Lavish/**
+
+No build step — Pages serves the repository as-is. Pushing to `main` redeploys
+within a minute or two.
+
+`.nojekyll` disables Jekyll processing, which the site doesn't need.
+
+### The subpath trap
+
+Pages serves a project site under **`/Live-Lavish/`, not at the domain root**.
+Every `href`, `src` and `url()` in this project is relative, so that works — but
+a single root-absolute path like `/css/styles.css` would load perfectly in local
+development and 404 in production.
+
+`scripts/serve-subpath.js` mounts the working tree under that prefix and
+`tests/subpath.spec.js` runs the whole booking journey against it, so `npm test`
+catches that class of break before it ships. Both servers start automatically.
+
+**Keep paths relative.** If you ever need a root-absolute one, the subpath specs
+will tell you immediately.
 
 ---
 
